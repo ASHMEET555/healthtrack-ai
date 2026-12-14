@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Potential conditions — HealthTrack AI{% endblock %}
+
+{% block content %}
+<section aria-labelledby="results-heading">
+  <h2 id="results-heading">Potential conditions</h2>
+
+  <p>
+    <strong>Recognized symptoms:</strong>
+    {{ report.recognized_symptoms | join(", ") }}
+  </p>
+
+  {% if report.unrecognized_count > 0 %}
+  <p>Note: {{ report.unrecognized_count }} unrecognized term(s) were ignored.</p>
+  {% endif %}
+
+  <ol class="results-list">
+    {% for item in report.predictions %}
+    <li class="result-item">
+      <strong>{{ item.condition }}</strong> —
+      <span>Model confidence: {{ "%.1f"|format(item.confidence_percent) }}%</span>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <p>{{ score_explanation }}</p>
+  <p><small>Saving downloads a JSON file containing the symptoms you selected and these ranked results.</small></p>
+
+  <div class="actions">
+    <button type="button" id="save-results-btn">Save results</button>
+    <a class="btn-link btn-secondary" href="{{ url_for('main.index') }}">Start a new check</a>
+  </div>
+
+  <noscript>
+    <p>JavaScript is disabled. Enable JavaScript to download the JSON results file.</p>
+  </noscript>
+
+  <script id="report-data" type="application/json">{{ report | tojson }}</script>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='save.js') }}"></script>
+{% endblock %}

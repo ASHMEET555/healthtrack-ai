@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}HealthTrack AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header>
     <h1>HealthTrack AI</h1>
-    <p role="note"><strong>Emergency notice:</strong> {{ urgency_text }}</p>
+    <p class="notice-urgency" role="note"><strong>Emergency notice:</strong> {{ urgency_text }}</p>
   </header>
   <main>
     {% block content %}{% endblock %}
@@ -16,5 +17,6 @@
   <footer>
     <p>{{ disclaimer }}</p>
   </footer>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -6,25 +6,28 @@
   <h2 id="form-heading">Check your symptoms</h2>
 
   {% if error_message %}
-  <div role="alert" aria-live="assertive" tabindex="-1">
-    <p>{{ error_message }}</p>
+  <div class="alert-error" role="alert" aria-live="assertive" tabindex="-1">
+    <p><strong>{{ error_message }}</strong></p>
+    <p>Select one or more listed symptoms, or enter supported symptom names separated by commas, semicolons, or new lines.</p>
   </div>
   {% endif %}
 
   <form method="post" action="{{ url_for('main.check') }}" novalidate>
     <fieldset>
       <legend>Select symptoms</legend>
-      {% for symptom_id, symptom_label in symptoms %}
-      <label>
-        <input type="checkbox" name="symptom" value="{{ symptom_id }}"
-          {% if symptom_id in selected_ids %}checked{% endif %}>
-        {{ symptom_label }}
-      </label>
-      {% endfor %}
+      <div class="symptom-grid">
+        {% for symptom_id, symptom_label in symptoms %}
+        <label class="symptom-option">
+          <input type="checkbox" name="symptom" value="{{ symptom_id }}"
+            {% if symptom_id in selected_ids %}checked{% endif %}>
+          <span>{{ symptom_label }}</span>
+        </label>
+        {% endfor %}
+      </div>
     </fieldset>
 
     <div>
-      <label for="symptoms_text">Or type symptom names (separated by commas, semicolons, or new lines):</label>
+      <label for="symptoms_text">Or type symptom names (example: stuffy nose, sneezing, itchy eyes):</label>
       <textarea id="symptoms_text" name="symptoms_text" rows="3" maxlength="500">{{ symptoms_text }}</textarea>
     </div>
 

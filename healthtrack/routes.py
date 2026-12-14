@@ -1,62 +1,75 @@
-"""HTTP routes for HealthTrack AI."""
+"""HTTP routes for HealthTrack AI.
 
-import re
+Dependency direction: routes -> input/safety -> model/ranking -> report.
+All InputError, PredictionUnavailable, 413, 415, and 500 responses are
+handled centrally by error handlers registered in create_app.
+"""
 
-from flask import Blueprint, render_template, request
+from __future__ import annotations
+
+from flask import Blueprint, abort, current_app, render_template, request
 
 from healthtrack import config
+from healthtrack.errors import PredictionUnavailable
+from healthtrack.input import parse_symptoms
+from healthtrack.report import build_report
 from healthtrack.vocab import load_vocabulary
 
 bp = Blueprint("main", __name__)
-
-_DELIMITER_RE = re.compile(r"[,;\s]+")
-
-
-def _render_form(
-    error_message: str | None = None,
-    selected_ids: list[str] | None = None,
-    symptoms_text: str = "",
-    status_code: int = 200,
-):
-    vocab = load_vocabulary()
-    return (
-        render_template(
-            "form.html",
-            symptoms=vocab.form_choices,
-            selected_ids=set(selected_ids or []),
-            symptoms_text=symptoms_text,
-            error_message=error_message,
-            disclaimer=config.DISCLAIMER_TEXT,
-            urgency_text=config.URGENCY_TEXT,
-        ),
-        status_code,
-    )
 
 
 @bp.get("/")
 def index():
     """Render the symptom input form."""
-    return _render_form()
+    vocab = load_vocabulary()
+    return render_template(
+        "form.html",
+        symptoms=vocab.form_choices,
+        selected_ids=set(),
+        symptoms_text="",
+        error_message=None,
+        disclaimer=config.DISCLAIMER_TEXT,
+        urgency_text=config.URGENCY_TEXT,
+    )
 
 
 @bp.post("/check")
 def check():
-    """Validate submitted symptoms and return predictions or an error."""
-    selected_ids = [s.strip() for s in request.form.getlist("symptom") if s.strip()]
-    raw_text = request.form.get("symptoms_text", "")
-    text_tokens = [tok for tok in _DELIMITER_RE.split(raw_text) if tok]
+    """Parse submitted symptoms, handle urgency, run model, and render results."""
+    if request.content_type and request.mimetype != "application/x-www-form-urlencoded":
+        abort(415)
 
-    if not selected_ids and not text_tokens:
-        return _render_form(
-            error_message=config.MSG_EMPTY_SYMPTOMS,
-            selected_ids=selected_ids,
-            symptoms_text=raw_text,
-            status_code=422,
+    vocab = load_vocabulary()
+    parsed = parse_symptoms(
+        selected_values=request.form.getlist("symptom"),
+        raw_text=request.form.get("symptoms_text", ""),
+        vocab=vocab,
+    )
+
+    if parsed.is_urgent:
+        return render_template(
+            "urgency.html",
+            disclaimer=config.DISCLAIMER_TEXT,
+            urgency_text=config.URGENCY_TEXT,
         )
 
-    return _render_form(
-        error_message=config.MSG_UNABLE_TO_PREDICT,
-        selected_ids=selected_ids,
-        symptoms_text=raw_text,
-        status_code=503,
+    predictor = current_app.extensions.get("predictor")
+    if predictor is None:
+        raise PredictionUnavailable()
+
+    predictions = predictor.predict_top3(parsed.symptom_ids)
+    report = build_report(
+        recognized_labels=parsed.recognized_labels,
+        predictions=predictions,
+        model_kind=predictor.artifact.model_kind,
+        dataset_sha256=predictor.artifact.dataset_sha256,
+        unrecognized_count=parsed.unrecognized_count,
+    )
+
+    return render_template(
+        "results.html",
+        report=report,
+        score_explanation=config.SCORE_EXPLANATION_TEXT,
+        disclaimer=config.DISCLAIMER_TEXT,
+        urgency_text=config.URGENCY_TEXT,
     )

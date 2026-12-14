@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Urgent help notice — HealthTrack AI{% endblock %}
+
+{% block content %}
+<section aria-labelledby="urgency-heading">
+  <div class="alert-urgent" role="alert" aria-live="assertive">
+    <h2 id="urgency-heading">Urgent medical attention may be needed</h2>
+    <p><strong>{{ urgency_text }}</strong></p>
+    <p>Condition ranking is disabled when emergency symptoms are entered. This educational demo cannot assess medical urgency.</p>
+  </div>
+
+  <div class="actions">
+    <a class="btn-link btn-secondary" href="{{ url_for('main.index') }}">Start a new check</a>
+  </div>
+</section>
+{% endblock %}
