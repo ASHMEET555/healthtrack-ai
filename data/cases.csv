@@ -1,0 +1,721 @@
+case_id,symptom_ids,condition,group_id,split
+mock-0001,cough|runny_nose|sore_throat,Common cold,cough|runny_nose|sore_throat,train
+mock-0002,fatigue|headache|runny_nose,Common cold,fatigue|headache|runny_nose,test
+mock-0003,runny_nose,Common cold,runny_nose,train
+mock-0004,congestion|cough|headache|runny_nose|sneezing,Common cold,congestion|cough|headache|runny_nose|sneezing,train
+mock-0005,congestion|runny_nose|sneezing|sore_throat,Common cold,congestion|runny_nose|sneezing|sore_throat,test
+mock-0006,fatigue|runny_nose,Common cold,fatigue|runny_nose,train
+mock-0007,cough|headache|runny_nose,Common cold,cough|headache|runny_nose,train
+mock-0008,headache|runny_nose,Common cold,headache|runny_nose,validation
+mock-0009,cough|dizziness|fatigue|headache|runny_nose|sneezing,Common cold,cough|dizziness|fatigue|headache|runny_nose|sneezing,train
+mock-0010,runny_nose|sore_throat,Common cold,runny_nose|sore_throat,test
+mock-0011,congestion|cough|headache|runny_nose,Common cold,congestion|cough|headache|runny_nose,validation
+mock-0012,cough|fatigue|headache|runny_nose,Common cold,cough|fatigue|headache|runny_nose,train
+mock-0013,sneezing,Common cold,sneezing,validation
+mock-0014,cough|fatigue|headache|sneezing|sore_throat,Common cold,cough|fatigue|headache|sneezing|sore_throat,train
+mock-0015,cough|fatigue|runny_nose,Common cold,cough|fatigue|runny_nose,test
+mock-0016,congestion|cough|diarrhea|headache|runny_nose|sore_throat,Common cold,congestion|cough|diarrhea|headache|runny_nose|sore_throat,train
+mock-0017,congestion|cough|headache,Common cold,congestion|cough|headache,train
+mock-0018,headache|runny_nose|sore_throat,Common cold,headache|runny_nose|sore_throat,train
+mock-0019,sore_throat,Common cold,sore_throat,train
+mock-0020,cough|headache|runny_nose|sore_throat,Common cold,cough|headache|runny_nose|sore_throat,train
+mock-0021,cough|headache|runny_nose|sneezing,Common cold,cough|headache|runny_nose|sneezing,test
+mock-0022,congestion|cough|headache|runny_nose,Common cold,congestion|cough|headache|runny_nose,validation
+mock-0023,cough|fatigue|headache,Common cold,cough|fatigue|headache,train
+mock-0024,cough|fatigue|headache,Common cold,cough|fatigue|headache,train
+mock-0025,congestion|headache|runny_nose,Common cold,congestion|headache|runny_nose,train
+mock-0026,cough|fatigue|neck_tension,Common cold,cough|fatigue|neck_tension,train
+mock-0027,sneezing,Common cold,sneezing,validation
+mock-0028,cough|sneezing|sore_throat,Common cold,cough|sneezing|sore_throat,train
+mock-0029,fatigue|sneezing,Common cold,fatigue|sneezing,validation
+mock-0030,congestion|cough|headache|sneezing|sore_throat,Common cold,congestion|cough|headache|sneezing|sore_throat,train
+mock-0031,cough|fatigue|runny_nose|sneezing,Common cold,cough|fatigue|runny_nose|sneezing,validation
+mock-0032,cough|fatigue|headache|runny_nose|sore_throat,Common cold,cough|fatigue|headache|runny_nose|sore_throat,train
+mock-0033,runny_nose,Common cold,runny_nose,train
+mock-0034,sneezing|sore_throat,Common cold,sneezing|sore_throat,train
+mock-0035,congestion|headache|sore_throat,Common cold,congestion|headache|sore_throat,validation
+mock-0036,fatigue|runny_nose|sore_throat,Common cold,fatigue|runny_nose|sore_throat,train
+mock-0037,headache|sneezing|sore_throat|sound_sensitivity,Common cold,headache|sneezing|sore_throat|sound_sensitivity,train
+mock-0038,cough|runny_nose|sore_throat,Common cold,cough|runny_nose|sore_throat,train
+mock-0039,sore_throat,Common cold,sore_throat,train
+mock-0040,runny_nose|sneezing,Common cold,runny_nose|sneezing,train
+mock-0041,sneezing,Common cold,sneezing,validation
+mock-0042,cough|runny_nose|sneezing,Common cold,cough|runny_nose|sneezing,train
+mock-0043,sneezing,Common cold,sneezing,validation
+mock-0044,fatigue|runny_nose,Common cold,fatigue|runny_nose,train
+mock-0045,congestion|sneezing|sore_throat,Common cold,congestion|sneezing|sore_throat,validation
+mock-0046,congestion|cough|fatigue|runny_nose|sneezing,Common cold,congestion|cough|fatigue|runny_nose|sneezing,test
+mock-0047,cough|fatigue|headache|runny_nose|sore_throat,Common cold,cough|fatigue|headache|runny_nose|sore_throat,train
+mock-0048,cough|fatigue|headache|runny_nose|sore_throat,Common cold,cough|fatigue|headache|runny_nose|sore_throat,train
+mock-0049,cough|runny_nose|sneezing,Common cold,cough|runny_nose|sneezing,train
+mock-0050,congestion|headache|runny_nose,Common cold,congestion|headache|runny_nose,train
+mock-0051,congestion|cough|fatigue,Common cold,congestion|cough|fatigue,train
+mock-0052,cough|fatigue|headache|sneezing|sore_throat,Common cold,cough|fatigue|headache|sneezing|sore_throat,train
+mock-0053,cough|runny_nose|sneezing,Common cold,cough|runny_nose|sneezing,train
+mock-0054,fatigue|runny_nose,Common cold,fatigue|runny_nose,train
+mock-0055,cough|headache,Common cold,cough|headache,train
+mock-0056,cough|fatigue|headache|runny_nose|sore_throat,Common cold,cough|fatigue|headache|runny_nose|sore_throat,train
+mock-0057,fatigue|runny_nose,Common cold,fatigue|runny_nose,train
+mock-0058,cough|headache,Common cold,cough|headache,train
+mock-0059,cough|sneezing,Common cold,cough|sneezing,train
+mock-0060,sneezing,Common cold,sneezing,validation
+mock-0061,cough,Common cold,cough,validation
+mock-0062,cough|headache|sneezing|sore_throat,Common cold,cough|headache|sneezing|sore_throat,train
+mock-0063,cough|runny_nose|sneezing,Common cold,cough|runny_nose|sneezing,train
+mock-0064,fatigue|headache|sneezing|sore_throat,Common cold,fatigue|headache|sneezing|sore_throat,test
+mock-0065,headache|sore_throat,Common cold,headache|sore_throat,test
+mock-0066,headache|sneezing,Common cold,headache|sneezing,train
+mock-0067,sore_throat,Common cold,sore_throat,train
+mock-0068,cough,Common cold,cough,validation
+mock-0069,fatigue|headache|sneezing|sore_throat,Common cold,fatigue|headache|sneezing|sore_throat,test
+mock-0070,fatigue|sore_throat,Common cold,fatigue|sore_throat,train
+mock-0071,cough|dizziness|fatigue|runny_nose,Common cold,cough|dizziness|fatigue|runny_nose,train
+mock-0072,congestion|cough|runny_nose,Common cold,congestion|cough|runny_nose,test
+mock-0073,congestion|cough|runny_nose|sneezing,Common cold,congestion|cough|runny_nose|sneezing,test
+mock-0074,cough|runny_nose,Common cold,cough|runny_nose,validation
+mock-0075,congestion|cough|runny_nose|sneezing,Common cold,congestion|cough|runny_nose|sneezing,test
+mock-0076,headache|runny_nose,Common cold,headache|runny_nose,validation
+mock-0077,congestion|cough|fatigue|sneezing|sore_throat,Common cold,congestion|cough|fatigue|sneezing|sore_throat,train
+mock-0078,cough|sneezing|sore_throat,Common cold,cough|sneezing|sore_throat,train
+mock-0079,cough|fatigue|sneezing,Common cold,cough|fatigue|sneezing,validation
+mock-0080,congestion|cough|sneezing|sore_throat,Common cold,congestion|cough|sneezing|sore_throat,test
+mock-0081,cough|fatigue,Common cold,cough|fatigue,validation
+mock-0082,congestion|cough|fatigue|sneezing|sore_throat,Common cold,congestion|cough|fatigue|sneezing|sore_throat,train
+mock-0083,cough|dizziness|runny_nose|sore_throat,Common cold,cough|dizziness|runny_nose|sore_throat,train
+mock-0084,cough|fatigue|light_sensitivity|runny_nose|sore_throat,Common cold,cough|fatigue|light_sensitivity|runny_nose|sore_throat,train
+mock-0085,runny_nose|sneezing|sore_throat,Common cold,runny_nose|sneezing|sore_throat,test
+mock-0086,fatigue|runny_nose|sneezing,Common cold,fatigue|runny_nose|sneezing,train
+mock-0087,sneezing,Common cold,sneezing,validation
+mock-0088,congestion|cough|fatigue|light_sensitivity|runny_nose|sneezing,Common cold,congestion|cough|fatigue|light_sensitivity|runny_nose|sneezing,train
+mock-0089,congestion|cough|headache|sneezing|sore_throat,Common cold,congestion|cough|headache|sneezing|sore_throat,train
+mock-0090,headache|runny_nose|sneezing|sore_throat,Common cold,headache|runny_nose|sneezing|sore_throat,train
+mock-0091,cough|fatigue|sneezing|sore_throat,Common cold,cough|fatigue|sneezing|sore_throat,train
+mock-0092,congestion|cough,Common cold,congestion|cough,test
+mock-0093,sore_throat,Common cold,sore_throat,train
+mock-0094,runny_nose|sneezing|sore_throat,Common cold,runny_nose|sneezing|sore_throat,test
+mock-0095,congestion|cough|runny_nose|sneezing,Common cold,congestion|cough|runny_nose|sneezing,test
+mock-0096,congestion|cough|fatigue|runny_nose|sore_throat,Common cold,congestion|cough|fatigue|runny_nose|sore_throat,validation
+mock-0097,cough|headache|sneezing,Common cold,cough|headache|sneezing,train
+mock-0098,runny_nose|sneezing|sore_throat,Common cold,runny_nose|sneezing|sore_throat,test
+mock-0099,cough|headache,Common cold,cough|headache,train
+mock-0100,fatigue|headache|sneezing|sore_throat,Common cold,fatigue|headache|sneezing|sore_throat,test
+mock-0101,congestion|fatigue|runny_nose|sneezing|sore_throat,Common cold,congestion|fatigue|runny_nose|sneezing|sore_throat,train
+mock-0102,congestion|cough|runny_nose,Common cold,congestion|cough|runny_nose,test
+mock-0103,fatigue|sneezing|sore_throat,Common cold,fatigue|sneezing|sore_throat,train
+mock-0104,fatigue|headache|runny_nose|sneezing|sore_throat,Common cold,fatigue|headache|runny_nose|sneezing|sore_throat,train
+mock-0105,cough|runny_nose|sneezing,Common cold,cough|runny_nose|sneezing,train
+mock-0106,runny_nose|sneezing|sore_throat,Common cold,runny_nose|sneezing|sore_throat,test
+mock-0107,cough|sneezing|sore_throat,Common cold,cough|sneezing|sore_throat,train
+mock-0108,abdominal_cramps|congestion|fatigue|runny_nose,Common cold,abdominal_cramps|congestion|fatigue|runny_nose,test
+mock-0109,fatigue|headache|sneezing|sore_throat|vomiting,Common cold,fatigue|headache|sneezing|sore_throat|vomiting,validation
+mock-0110,cough|runny_nose|sore_throat,Common cold,cough|runny_nose|sore_throat,train
+mock-0111,cough|runny_nose|sore_throat,Common cold,cough|runny_nose|sore_throat,train
+mock-0112,congestion|cough|fatigue,Common cold,congestion|cough|fatigue,train
+mock-0113,cough|headache,Common cold,cough|headache,train
+mock-0114,congestion|fatigue|sneezing|sore_throat,Common cold,congestion|fatigue|sneezing|sore_throat,validation
+mock-0115,congestion|cough|sneezing|sore_throat,Common cold,congestion|cough|sneezing|sore_throat,test
+mock-0116,fatigue|sneezing,Common cold,fatigue|sneezing,validation
+mock-0117,congestion|headache|runny_nose|sneezing|sore_throat,Common cold,congestion|headache|runny_nose|sneezing|sore_throat,train
+mock-0118,congestion|cough,Common cold,congestion|cough,test
+mock-0119,cough|fatigue|headache|runny_nose|sneezing|vomiting,Common cold,cough|fatigue|headache|runny_nose|sneezing|vomiting,train
+mock-0120,congestion|cough|sore_throat,Common cold,congestion|cough|sore_throat,validation
+mock-0121,cough|fever|sore_throat,Influenza-like illness,cough|fever|sore_throat,train
+mock-0122,body_aches|cough|fatigue,Influenza-like illness,body_aches|cough|fatigue,validation
+mock-0123,body_aches|cough|fatigue|sore_throat,Influenza-like illness,body_aches|cough|fatigue|sore_throat,test
+mock-0124,fatigue|fever|headache,Influenza-like illness,fatigue|fever|headache,test
+mock-0125,body_aches|fever,Influenza-like illness,body_aches|fever,train
+mock-0126,fatigue|fever|headache,Influenza-like illness,fatigue|fever|headache,test
+mock-0127,fatigue|fever,Influenza-like illness,fatigue|fever,validation
+mock-0128,fever|headache,Influenza-like illness,fever|headache,test
+mock-0129,cough|fatigue|fever,Influenza-like illness,cough|fatigue|fever,test
+mock-0130,body_aches|cough|headache,Influenza-like illness,body_aches|cough|headache,validation
+mock-0131,cough|fever|sore_throat,Influenza-like illness,cough|fever|sore_throat,train
+mock-0132,congestion|cough|fatigue|fever|head_pressure|sore_throat,Influenza-like illness,congestion|cough|fatigue|fever|head_pressure|sore_throat,test
+mock-0133,congestion|cough|headache,Influenza-like illness,congestion|cough|headache,train
+mock-0134,body_aches|congestion|cough,Influenza-like illness,body_aches|congestion|cough,train
+mock-0135,congestion|fatigue|fever|headache,Influenza-like illness,congestion|fatigue|fever|headache,train
+mock-0136,body_aches|headache|sore_throat,Influenza-like illness,body_aches|headache|sore_throat,train
+mock-0137,congestion|fever|headache,Influenza-like illness,congestion|fever|headache,train
+mock-0138,body_aches|cough|fever|headache|sore_throat,Influenza-like illness,body_aches|cough|fever|headache|sore_throat,train
+mock-0139,cough|fatigue|fever|sore_throat,Influenza-like illness,cough|fatigue|fever|sore_throat,train
+mock-0140,body_aches|congestion|cough|fever|headache,Influenza-like illness,body_aches|congestion|cough|fever|headache,train
+mock-0141,cough|fever,Influenza-like illness,cough|fever,train
+mock-0142,body_aches|fatigue|headache|sore_throat,Influenza-like illness,body_aches|fatigue|headache|sore_throat,validation
+mock-0143,abdominal_cramps|body_aches|cough|fatigue|sore_throat,Influenza-like illness,abdominal_cramps|body_aches|cough|fatigue|sore_throat,train
+mock-0144,cough|fatigue|headache|sore_throat|sound_sensitivity,Influenza-like illness,cough|fatigue|headache|sore_throat|sound_sensitivity,test
+mock-0145,body_aches|congestion|fatigue|fever|headache,Influenza-like illness,body_aches|congestion|fatigue|fever|headache,train
+mock-0146,cough|sore_throat,Influenza-like illness,cough|sore_throat,test
+mock-0147,body_aches|cough|fever|sore_throat,Influenza-like illness,body_aches|cough|fever|sore_throat,train
+mock-0148,congestion|cough|fever|sore_throat,Influenza-like illness,congestion|cough|fever|sore_throat,validation
+mock-0149,cough|fatigue|headache|itchy_eyes|sore_throat,Influenza-like illness,cough|fatigue|headache|itchy_eyes|sore_throat,train
+mock-0150,cough|fatigue,Influenza-like illness,cough|fatigue,validation
+mock-0151,cough|headache|sore_throat,Influenza-like illness,cough|headache|sore_throat,test
+mock-0152,cough|fatigue|headache|sore_throat,Influenza-like illness,cough|fatigue|headache|sore_throat,train
+mock-0153,body_aches|cough|fatigue|sound_sensitivity,Influenza-like illness,body_aches|cough|fatigue|sound_sensitivity,train
+mock-0154,body_aches|cough|fever,Influenza-like illness,body_aches|cough|fever,test
+mock-0155,fever,Influenza-like illness,fever,train
+mock-0156,body_aches|congestion|sore_throat,Influenza-like illness,body_aches|congestion|sore_throat,train
+mock-0157,body_aches|cough|headache,Influenza-like illness,body_aches|cough|headache,validation
+mock-0158,body_aches|congestion,Influenza-like illness,body_aches|congestion,train
+mock-0159,fatigue,Influenza-like illness,fatigue,train
+mock-0160,fatigue|fever|sore_throat,Influenza-like illness,fatigue|fever|sore_throat,test
+mock-0161,body_aches|congestion|cough|fever|sore_throat,Influenza-like illness,body_aches|congestion|cough|fever|sore_throat,train
+mock-0162,body_aches|congestion|cough|fatigue|headache,Influenza-like illness,body_aches|congestion|cough|fatigue|headache,train
+mock-0163,fever|sore_throat,Influenza-like illness,fever|sore_throat,test
+mock-0164,cough|fatigue|fever|sore_throat,Influenza-like illness,cough|fatigue|fever|sore_throat,train
+mock-0165,fatigue|headache|neck_tension|sore_throat,Influenza-like illness,fatigue|headache|neck_tension|sore_throat,validation
+mock-0166,body_aches|headache|itchy_eyes|sore_throat,Influenza-like illness,body_aches|headache|itchy_eyes|sore_throat,validation
+mock-0167,cough|fatigue|headache|sore_throat,Influenza-like illness,cough|fatigue|headache|sore_throat,train
+mock-0168,body_aches|congestion|cough|diarrhea|fatigue,Influenza-like illness,body_aches|congestion|cough|diarrhea|fatigue,test
+mock-0169,congestion|fatigue|headache,Influenza-like illness,congestion|fatigue|headache,validation
+mock-0170,fever|headache|sore_throat,Influenza-like illness,fever|headache|sore_throat,train
+mock-0171,fatigue,Influenza-like illness,fatigue,train
+mock-0172,body_aches|fatigue|headache,Influenza-like illness,body_aches|fatigue|headache,validation
+mock-0173,body_aches|congestion|fever|headache,Influenza-like illness,body_aches|congestion|fever|headache,validation
+mock-0174,body_aches|congestion|cough|headache,Influenza-like illness,body_aches|congestion|cough|headache,train
+mock-0175,body_aches|cough|fever|sore_throat,Influenza-like illness,body_aches|cough|fever|sore_throat,train
+mock-0176,body_aches|congestion|cough|fever|sore_throat,Influenza-like illness,body_aches|congestion|cough|fever|sore_throat,train
+mock-0177,body_aches|fatigue|headache|sore_throat,Influenza-like illness,body_aches|fatigue|headache|sore_throat,validation
+mock-0178,body_aches|cough,Influenza-like illness,body_aches|cough,train
+mock-0179,body_aches|fatigue|fever|sore_throat|sound_sensitivity,Influenza-like illness,body_aches|fatigue|fever|sore_throat|sound_sensitivity,train
+mock-0180,body_aches|cough|fever,Influenza-like illness,body_aches|cough|fever,test
+mock-0181,body_aches|fatigue,Influenza-like illness,body_aches|fatigue,train
+mock-0182,body_aches|congestion|fatigue|fever|headache,Influenza-like illness,body_aches|congestion|fatigue|fever|headache,train
+mock-0183,cough|fatigue|itchy_eyes,Influenza-like illness,cough|fatigue|itchy_eyes,validation
+mock-0184,congestion|cough|fever|headache,Influenza-like illness,congestion|cough|fever|headache,train
+mock-0185,congestion|fatigue|fever|sore_throat,Influenza-like illness,congestion|fatigue|fever|sore_throat,train
+mock-0186,fatigue|fever|head_pressure|headache|sore_throat,Influenza-like illness,fatigue|fever|head_pressure|headache|sore_throat,validation
+mock-0187,body_aches|cough|fatigue|headache|runny_nose|sore_throat,Influenza-like illness,body_aches|cough|fatigue|headache|runny_nose|sore_throat,train
+mock-0188,congestion|fatigue,Influenza-like illness,congestion|fatigue,test
+mock-0189,cough|fatigue|headache|sore_throat,Influenza-like illness,cough|fatigue|headache|sore_throat,train
+mock-0190,cough|fatigue,Influenza-like illness,cough|fatigue,validation
+mock-0191,congestion|cough|sore_throat,Influenza-like illness,congestion|cough|sore_throat,validation
+mock-0192,fever,Influenza-like illness,fever,train
+mock-0193,cough|fever|headache,Influenza-like illness,cough|fever|headache,train
+mock-0194,cough|sore_throat,Influenza-like illness,cough|sore_throat,test
+mock-0195,cough|fatigue|fever|headache|sore_throat,Influenza-like illness,cough|fatigue|fever|headache|sore_throat,train
+mock-0196,body_aches|fatigue|fever|headache,Influenza-like illness,body_aches|fatigue|fever|headache,train
+mock-0197,congestion|fever,Influenza-like illness,congestion|fever,train
+mock-0198,body_aches|fatigue|fever|headache,Influenza-like illness,body_aches|fatigue|fever|headache,train
+mock-0199,body_aches|fatigue,Influenza-like illness,body_aches|fatigue,train
+mock-0200,fatigue,Influenza-like illness,fatigue,train
+mock-0201,body_aches|congestion|headache,Influenza-like illness,body_aches|congestion|headache,train
+mock-0202,body_aches|congestion|dizziness,Influenza-like illness,body_aches|congestion|dizziness,train
+mock-0203,congestion|fatigue|headache,Influenza-like illness,congestion|fatigue|headache,validation
+mock-0204,fever,Influenza-like illness,fever,train
+mock-0205,congestion|fatigue|headache,Influenza-like illness,congestion|fatigue|headache,validation
+mock-0206,congestion|cough|headache,Influenza-like illness,congestion|cough|headache,train
+mock-0207,congestion|cough|fatigue|runny_nose,Influenza-like illness,congestion|cough|fatigue|runny_nose,test
+mock-0208,congestion|fever|sore_throat,Influenza-like illness,congestion|fever|sore_throat,test
+mock-0209,cough,Influenza-like illness,cough,validation
+mock-0210,body_aches|congestion|diarrhea|fever|sore_throat,Influenza-like illness,body_aches|congestion|diarrhea|fever|sore_throat,train
+mock-0211,body_aches|fever|headache|sore_throat,Influenza-like illness,body_aches|fever|headache|sore_throat,train
+mock-0212,body_aches|congestion|cough|fatigue|sore_throat|vomiting,Influenza-like illness,body_aches|congestion|cough|fatigue|sore_throat|vomiting,test
+mock-0213,body_aches|congestion|sore_throat,Influenza-like illness,body_aches|congestion|sore_throat,train
+mock-0214,body_aches|cough|sore_throat,Influenza-like illness,body_aches|cough|sore_throat,train
+mock-0215,cough|fatigue|sore_throat,Influenza-like illness,cough|fatigue|sore_throat,train
+mock-0216,congestion|cough|headache,Influenza-like illness,congestion|cough|headache,train
+mock-0217,congestion|fever,Influenza-like illness,congestion|fever,train
+mock-0218,congestion|fever|sore_throat,Influenza-like illness,congestion|fever|sore_throat,test
+mock-0219,cough|fatigue|headache,Influenza-like illness,cough|fatigue|headache,train
+mock-0220,cough|fatigue|fever|headache,Influenza-like illness,cough|fatigue|fever|headache,train
+mock-0221,fatigue,Influenza-like illness,fatigue,train
+mock-0222,cough|fatigue,Influenza-like illness,cough|fatigue,validation
+mock-0223,congestion|fatigue|fever|itchy_eyes|sore_throat,Influenza-like illness,congestion|fatigue|fever|itchy_eyes|sore_throat,train
+mock-0224,body_aches|fatigue|fever|headache,Influenza-like illness,body_aches|fatigue|fever|headache,train
+mock-0225,congestion|cough|fatigue|fever|headache|runny_nose,Influenza-like illness,congestion|cough|fatigue|fever|headache|runny_nose,train
+mock-0226,cough|sore_throat,Influenza-like illness,cough|sore_throat,test
+mock-0227,abdominal_cramps|congestion|cough|fatigue,Influenza-like illness,abdominal_cramps|congestion|cough|fatigue,test
+mock-0228,fever,Influenza-like illness,fever,train
+mock-0229,body_aches|congestion|cough,Influenza-like illness,body_aches|congestion|cough,train
+mock-0230,body_aches|fever,Influenza-like illness,body_aches|fever,train
+mock-0231,congestion|cough|fatigue|nausea|sore_throat,Influenza-like illness,congestion|cough|fatigue|nausea|sore_throat,train
+mock-0232,body_aches|cough|fever,Influenza-like illness,body_aches|cough|fever,test
+mock-0233,fatigue|neck_tension|sore_throat,Influenza-like illness,fatigue|neck_tension|sore_throat,validation
+mock-0234,body_aches|congestion|cough|fever,Influenza-like illness,body_aches|congestion|cough|fever,train
+mock-0235,body_aches|congestion|fatigue|fever|headache,Influenza-like illness,body_aches|congestion|fatigue|fever|headache,train
+mock-0236,cough|fatigue,Influenza-like illness,cough|fatigue,validation
+mock-0237,body_aches|cough|headache|light_sensitivity|sore_throat,Influenza-like illness,body_aches|cough|headache|light_sensitivity|sore_throat,train
+mock-0238,congestion|cough|diarrhea|sore_throat,Influenza-like illness,congestion|cough|diarrhea|sore_throat,train
+mock-0239,congestion|cough|itchy_eyes,Influenza-like illness,congestion|cough|itchy_eyes,test
+mock-0240,body_aches|cough|fever|headache,Influenza-like illness,body_aches|cough|fever|headache,validation
+mock-0241,fatigue|headache|itchy_eyes,Seasonal allergies,fatigue|headache|itchy_eyes,train
+mock-0242,itchy_eyes|runny_nose|sneezing,Seasonal allergies,itchy_eyes|runny_nose|sneezing,validation
+mock-0243,cough|headache|itchy_eyes,Seasonal allergies,cough|headache|itchy_eyes,test
+mock-0244,congestion|headache|itchy_eyes|runny_nose,Seasonal allergies,congestion|headache|itchy_eyes|runny_nose,validation
+mock-0245,congestion|cough|fatigue|itchy_eyes|nausea|runny_nose,Seasonal allergies,congestion|cough|fatigue|itchy_eyes|nausea|runny_nose,train
+mock-0246,congestion|fatigue|runny_nose|sneezing,Seasonal allergies,congestion|fatigue|runny_nose|sneezing,test
+mock-0247,congestion|cough|sneezing,Seasonal allergies,congestion|cough|sneezing,train
+mock-0248,runny_nose|sneezing,Seasonal allergies,runny_nose|sneezing,train
+mock-0249,headache|itchy_eyes|sneezing,Seasonal allergies,headache|itchy_eyes|sneezing,train
+mock-0250,congestion|cough|headache|runny_nose,Seasonal allergies,congestion|cough|headache|runny_nose,validation
+mock-0251,cough|headache|runny_nose|sneezing|vomiting,Seasonal allergies,cough|headache|runny_nose|sneezing|vomiting,train
+mock-0252,congestion|fatigue|itchy_eyes,Seasonal allergies,congestion|fatigue|itchy_eyes,train
+mock-0253,congestion|headache|runny_nose|sound_sensitivity,Seasonal allergies,congestion|headache|runny_nose|sound_sensitivity,test
+mock-0254,congestion|headache|itchy_eyes|sneezing,Seasonal allergies,congestion|headache|itchy_eyes|sneezing,test
+mock-0255,congestion|cough|itchy_eyes,Seasonal allergies,congestion|cough|itchy_eyes,test
+mock-0256,headache|runny_nose,Seasonal allergies,headache|runny_nose,validation
+mock-0257,itchy_eyes|sneezing,Seasonal allergies,itchy_eyes|sneezing,test
+mock-0258,headache|itchy_eyes|runny_nose|sneezing,Seasonal allergies,headache|itchy_eyes|runny_nose|sneezing,train
+mock-0259,cough|itchy_eyes|runny_nose|sneezing,Seasonal allergies,cough|itchy_eyes|runny_nose|sneezing,train
+mock-0260,cough|itchy_eyes|sneezing,Seasonal allergies,cough|itchy_eyes|sneezing,validation
+mock-0261,runny_nose|sneezing,Seasonal allergies,runny_nose|sneezing,train
+mock-0262,congestion|runny_nose|sneezing,Seasonal allergies,congestion|runny_nose|sneezing,train
+mock-0263,congestion|cough|fatigue|itchy_eyes|runny_nose,Seasonal allergies,congestion|cough|fatigue|itchy_eyes|runny_nose,train
+mock-0264,congestion|itchy_eyes|runny_nose,Seasonal allergies,congestion|itchy_eyes|runny_nose,train
+mock-0265,congestion|itchy_eyes,Seasonal allergies,congestion|itchy_eyes,validation
+mock-0266,congestion|runny_nose,Seasonal allergies,congestion|runny_nose,train
+mock-0267,headache|itchy_eyes|runny_nose,Seasonal allergies,headache|itchy_eyes|runny_nose,train
+mock-0268,itchy_eyes,Seasonal allergies,itchy_eyes,train
+mock-0269,congestion|cough|fatigue,Seasonal allergies,congestion|cough|fatigue,train
+mock-0270,congestion|runny_nose|sneezing,Seasonal allergies,congestion|runny_nose|sneezing,train
+mock-0271,congestion|runny_nose|sneezing,Seasonal allergies,congestion|runny_nose|sneezing,train
+mock-0272,congestion|sneezing,Seasonal allergies,congestion|sneezing,train
+mock-0273,congestion|sneezing,Seasonal allergies,congestion|sneezing,train
+mock-0274,headache|sneezing,Seasonal allergies,headache|sneezing,train
+mock-0275,sneezing,Seasonal allergies,sneezing,validation
+mock-0276,fatigue|headache|itchy_eyes|runny_nose,Seasonal allergies,fatigue|headache|itchy_eyes|runny_nose,train
+mock-0277,runny_nose,Seasonal allergies,runny_nose,train
+mock-0278,congestion|cough|fatigue,Seasonal allergies,congestion|cough|fatigue,train
+mock-0279,itchy_eyes,Seasonal allergies,itchy_eyes,train
+mock-0280,congestion|headache|itchy_eyes|sneezing,Seasonal allergies,congestion|headache|itchy_eyes|sneezing,test
+mock-0281,fatigue|head_pressure|headache|itchy_eyes|runny_nose|sneezing,Seasonal allergies,fatigue|head_pressure|headache|itchy_eyes|runny_nose|sneezing,train
+mock-0282,congestion|cough|headache,Seasonal allergies,congestion|cough|headache,train
+mock-0283,itchy_eyes|sneezing,Seasonal allergies,itchy_eyes|sneezing,test
+mock-0284,congestion|fatigue|headache,Seasonal allergies,congestion|fatigue|headache,validation
+mock-0285,runny_nose|sneezing,Seasonal allergies,runny_nose|sneezing,train
+mock-0286,congestion|runny_nose|sneezing,Seasonal allergies,congestion|runny_nose|sneezing,train
+mock-0287,fatigue|headache|itchy_eyes|runny_nose,Seasonal allergies,fatigue|headache|itchy_eyes|runny_nose,train
+mock-0288,congestion|dizziness,Seasonal allergies,congestion|dizziness,train
+mock-0289,sneezing,Seasonal allergies,sneezing,validation
+mock-0290,congestion|fatigue|headache|runny_nose|sound_sensitivity,Seasonal allergies,congestion|fatigue|headache|runny_nose|sound_sensitivity,validation
+mock-0291,cough|runny_nose,Seasonal allergies,cough|runny_nose,validation
+mock-0292,fatigue|itchy_eyes|sneezing,Seasonal allergies,fatigue|itchy_eyes|sneezing,train
+mock-0293,congestion|fatigue|itchy_eyes|sneezing,Seasonal allergies,congestion|fatigue|itchy_eyes|sneezing,train
+mock-0294,fatigue|headache|runny_nose|sneezing|sore_throat,Seasonal allergies,fatigue|headache|runny_nose|sneezing|sore_throat,train
+mock-0295,cough|fatigue|runny_nose|sound_sensitivity,Seasonal allergies,cough|fatigue|runny_nose|sound_sensitivity,train
+mock-0296,congestion|headache|runny_nose,Seasonal allergies,congestion|headache|runny_nose,train
+mock-0297,headache|itchy_eyes|runny_nose|sneezing,Seasonal allergies,headache|itchy_eyes|runny_nose|sneezing,train
+mock-0298,congestion|cough|headache|itchy_eyes|sound_sensitivity,Seasonal allergies,congestion|cough|headache|itchy_eyes|sound_sensitivity,train
+mock-0299,cough|itchy_eyes|sneezing,Seasonal allergies,cough|itchy_eyes|sneezing,validation
+mock-0300,congestion|cough|runny_nose|sneezing,Seasonal allergies,congestion|cough|runny_nose|sneezing,test
+mock-0301,congestion|cough|runny_nose,Seasonal allergies,congestion|cough|runny_nose,test
+mock-0302,congestion|cough|itchy_eyes|runny_nose,Seasonal allergies,congestion|cough|itchy_eyes|runny_nose,train
+mock-0303,congestion|cough|itchy_eyes|runny_nose,Seasonal allergies,congestion|cough|itchy_eyes|runny_nose,train
+mock-0304,fatigue|headache|itchy_eyes,Seasonal allergies,fatigue|headache|itchy_eyes,train
+mock-0305,headache|runny_nose,Seasonal allergies,headache|runny_nose,validation
+mock-0306,congestion|cough|runny_nose|sneezing,Seasonal allergies,congestion|cough|runny_nose|sneezing,test
+mock-0307,congestion|sneezing,Seasonal allergies,congestion|sneezing,train
+mock-0308,congestion|cough|fatigue|runny_nose,Seasonal allergies,congestion|cough|fatigue|runny_nose,test
+mock-0309,cough|dizziness|fatigue|itchy_eyes,Seasonal allergies,cough|dizziness|fatigue|itchy_eyes,test
+mock-0310,congestion|neck_tension,Seasonal allergies,congestion|neck_tension,validation
+mock-0311,congestion|headache|runny_nose|sneezing,Seasonal allergies,congestion|headache|runny_nose|sneezing,validation
+mock-0312,congestion|headache,Seasonal allergies,congestion|headache,train
+mock-0313,congestion|cough|runny_nose|sneezing,Seasonal allergies,congestion|cough|runny_nose|sneezing,test
+mock-0314,congestion|itchy_eyes|neck_tension|runny_nose,Seasonal allergies,congestion|itchy_eyes|neck_tension|runny_nose,test
+mock-0315,congestion|cough|headache|itchy_eyes|sneezing,Seasonal allergies,congestion|cough|headache|itchy_eyes|sneezing,train
+mock-0316,congestion|runny_nose|sneezing,Seasonal allergies,congestion|runny_nose|sneezing,train
+mock-0317,congestion|itchy_eyes|runny_nose,Seasonal allergies,congestion|itchy_eyes|runny_nose,train
+mock-0318,runny_nose|sneezing,Seasonal allergies,runny_nose|sneezing,train
+mock-0319,congestion|cough|headache|runny_nose|sneezing,Seasonal allergies,congestion|cough|headache|runny_nose|sneezing,train
+mock-0320,congestion|cough|headache|runny_nose|sneezing|sound_sensitivity,Seasonal allergies,congestion|cough|headache|runny_nose|sneezing|sound_sensitivity,train
+mock-0321,congestion|headache|itchy_eyes|runny_nose,Seasonal allergies,congestion|headache|itchy_eyes|runny_nose,validation
+mock-0322,congestion|fatigue|headache|runny_nose,Seasonal allergies,congestion|fatigue|headache|runny_nose,train
+mock-0323,headache|itchy_eyes|nausea|runny_nose|sneezing,Seasonal allergies,headache|itchy_eyes|nausea|runny_nose|sneezing,test
+mock-0324,congestion|fatigue|sneezing,Seasonal allergies,congestion|fatigue|sneezing,train
+mock-0325,congestion|fatigue|head_pressure|headache|runny_nose,Seasonal allergies,congestion|fatigue|head_pressure|headache|runny_nose,train
+mock-0326,congestion|cough|fatigue|itchy_eyes|sneezing,Seasonal allergies,congestion|cough|fatigue|itchy_eyes|sneezing,train
+mock-0327,light_sensitivity|sneezing,Seasonal allergies,light_sensitivity|sneezing,train
+mock-0328,congestion|headache|itchy_eyes|sneezing,Seasonal allergies,congestion|headache|itchy_eyes|sneezing,test
+mock-0329,congestion,Seasonal allergies,congestion,validation
+mock-0330,cough|itchy_eyes|light_sensitivity|runny_nose,Seasonal allergies,cough|itchy_eyes|light_sensitivity|runny_nose,train
+mock-0331,congestion|cough|itchy_eyes|nausea|sneezing,Seasonal allergies,congestion|cough|itchy_eyes|nausea|sneezing,train
+mock-0332,congestion|cough|fatigue|fever|itchy_eyes|sneezing,Seasonal allergies,congestion|cough|fatigue|fever|itchy_eyes|sneezing,validation
+mock-0333,congestion|fatigue|itchy_eyes|neck_tension|sneezing,Seasonal allergies,congestion|fatigue|itchy_eyes|neck_tension|sneezing,train
+mock-0334,cough|runny_nose,Seasonal allergies,cough|runny_nose,validation
+mock-0335,body_aches|congestion|cough|headache|runny_nose,Seasonal allergies,body_aches|congestion|cough|headache|runny_nose,train
+mock-0336,congestion|fatigue|runny_nose,Seasonal allergies,congestion|fatigue|runny_nose,validation
+mock-0337,congestion|cough|diarrhea|headache,Seasonal allergies,congestion|cough|diarrhea|headache,train
+mock-0338,congestion|cough|itchy_eyes|runny_nose,Seasonal allergies,congestion|cough|itchy_eyes|runny_nose,train
+mock-0339,congestion|itchy_eyes|runny_nose,Seasonal allergies,congestion|itchy_eyes|runny_nose,train
+mock-0340,congestion|fatigue|headache|itchy_eyes|runny_nose,Seasonal allergies,congestion|fatigue|headache|itchy_eyes|runny_nose,train
+mock-0341,fatigue|itchy_eyes|sneezing,Seasonal allergies,fatigue|itchy_eyes|sneezing,train
+mock-0342,congestion|cough|headache|runny_nose,Seasonal allergies,congestion|cough|headache|runny_nose,validation
+mock-0343,cough|fatigue|itchy_eyes|runny_nose,Seasonal allergies,cough|fatigue|itchy_eyes|runny_nose,test
+mock-0344,congestion|cough|headache|runny_nose|sneezing,Seasonal allergies,congestion|cough|headache|runny_nose|sneezing,train
+mock-0345,congestion|fatigue|sneezing,Seasonal allergies,congestion|fatigue|sneezing,train
+mock-0346,congestion|cough|headache|runny_nose,Seasonal allergies,congestion|cough|headache|runny_nose,validation
+mock-0347,congestion|itchy_eyes|runny_nose,Seasonal allergies,congestion|itchy_eyes|runny_nose,train
+mock-0348,congestion|runny_nose,Seasonal allergies,congestion|runny_nose,train
+mock-0349,congestion|cough|fatigue|runny_nose,Seasonal allergies,congestion|cough|fatigue|runny_nose,test
+mock-0350,fatigue|headache|runny_nose|sneezing,Seasonal allergies,fatigue|headache|runny_nose|sneezing,train
+mock-0351,congestion|fatigue|headache|itchy_eyes|runny_nose,Seasonal allergies,congestion|fatigue|headache|itchy_eyes|runny_nose,train
+mock-0352,congestion|cough|fatigue|itchy_eyes|runny_nose|vomiting,Seasonal allergies,congestion|cough|fatigue|itchy_eyes|runny_nose|vomiting,test
+mock-0353,congestion|headache,Seasonal allergies,congestion|headache,train
+mock-0354,itchy_eyes|runny_nose,Seasonal allergies,itchy_eyes|runny_nose,validation
+mock-0355,congestion|cough|headache|runny_nose|sneezing,Seasonal allergies,congestion|cough|headache|runny_nose|sneezing,train
+mock-0356,cough|headache|itchy_eyes|runny_nose|sneezing,Seasonal allergies,cough|headache|itchy_eyes|runny_nose|sneezing,validation
+mock-0357,congestion|cough|runny_nose|sneezing,Seasonal allergies,congestion|cough|runny_nose|sneezing,test
+mock-0358,congestion|fatigue,Seasonal allergies,congestion|fatigue,test
+mock-0359,congestion|cough|runny_nose,Seasonal allergies,congestion|cough|runny_nose,test
+mock-0360,cough|headache|itchy_eyes,Seasonal allergies,cough|headache|itchy_eyes,test
+mock-0361,fatigue|light_sensitivity,Migraine,fatigue|light_sensitivity,train
+mock-0362,light_sensitivity|nausea|vomiting,Migraine,light_sensitivity|nausea|vomiting,train
+mock-0363,headache|vomiting,Migraine,headache|vomiting,train
+mock-0364,fatigue|headache|light_sensitivity|sound_sensitivity|vomiting,Migraine,fatigue|headache|light_sensitivity|sound_sensitivity|vomiting,train
+mock-0365,nausea|sound_sensitivity,Migraine,nausea|sound_sensitivity,train
+mock-0366,nausea,Migraine,nausea,test
+mock-0367,dizziness|headache|light_sensitivity|sneezing|sound_sensitivity|vomiting,Migraine,dizziness|headache|light_sensitivity|sneezing|sound_sensitivity|vomiting,train
+mock-0368,light_sensitivity,Migraine,light_sensitivity,train
+mock-0369,nausea,Migraine,nausea,test
+mock-0370,dizziness|light_sensitivity|nausea,Migraine,dizziness|light_sensitivity|nausea,train
+mock-0371,dizziness|nausea,Migraine,dizziness|nausea,train
+mock-0372,headache|light_sensitivity|sound_sensitivity,Migraine,headache|light_sensitivity|sound_sensitivity,validation
+mock-0373,dizziness|headache|nausea|sound_sensitivity|vomiting,Migraine,dizziness|headache|nausea|sound_sensitivity|vomiting,train
+mock-0374,light_sensitivity,Migraine,light_sensitivity,train
+mock-0375,dizziness|light_sensitivity|nausea|vomiting,Migraine,dizziness|light_sensitivity|nausea|vomiting,validation
+mock-0376,headache|light_sensitivity|nausea,Migraine,headache|light_sensitivity|nausea,validation
+mock-0377,dizziness|fatigue|headache|nausea|sound_sensitivity,Migraine,dizziness|fatigue|headache|nausea|sound_sensitivity,train
+mock-0378,nausea,Migraine,nausea,test
+mock-0379,light_sensitivity|nausea,Migraine,light_sensitivity|nausea,train
+mock-0380,fatigue|head_pressure|sound_sensitivity|vomiting,Migraine,fatigue|head_pressure|sound_sensitivity|vomiting,validation
+mock-0381,dizziness|headache|nausea|vomiting,Migraine,dizziness|headache|nausea|vomiting,train
+mock-0382,fatigue|headache|nausea,Migraine,fatigue|headache|nausea,train
+mock-0383,abdominal_cramps|dizziness|nausea,Migraine,abdominal_cramps|dizziness|nausea,train
+mock-0384,headache|vomiting,Migraine,headache|vomiting,train
+mock-0385,dizziness|sound_sensitivity|vomiting,Migraine,dizziness|sound_sensitivity|vomiting,train
+mock-0386,dizziness|headache|nausea,Migraine,dizziness|headache|nausea,train
+mock-0387,dizziness|fatigue|nausea,Migraine,dizziness|fatigue|nausea,train
+mock-0388,dizziness|fatigue|light_sensitivity|nausea,Migraine,dizziness|fatigue|light_sensitivity|nausea,train
+mock-0389,nausea|sound_sensitivity|vomiting,Migraine,nausea|sound_sensitivity|vomiting,train
+mock-0390,fatigue|nausea,Migraine,fatigue|nausea,train
+mock-0391,headache|light_sensitivity|nausea,Migraine,headache|light_sensitivity|nausea,validation
+mock-0392,light_sensitivity|runny_nose,Migraine,light_sensitivity|runny_nose,test
+mock-0393,fatigue|headache,Migraine,fatigue|headache,test
+mock-0394,fatigue|light_sensitivity|nausea,Migraine,fatigue|light_sensitivity|nausea,train
+mock-0395,nausea,Migraine,nausea,test
+mock-0396,fatigue|light_sensitivity|nausea|sound_sensitivity|vomiting,Migraine,fatigue|light_sensitivity|nausea|sound_sensitivity|vomiting,validation
+mock-0397,fatigue|light_sensitivity|nausea|sound_sensitivity|vomiting,Migraine,fatigue|light_sensitivity|nausea|sound_sensitivity|vomiting,validation
+mock-0398,dizziness|fever|light_sensitivity|nausea|sound_sensitivity|vomiting,Migraine,dizziness|fever|light_sensitivity|nausea|sound_sensitivity|vomiting,test
+mock-0399,dizziness|light_sensitivity|nausea|sound_sensitivity|vomiting,Migraine,dizziness|light_sensitivity|nausea|sound_sensitivity|vomiting,test
+mock-0400,light_sensitivity|nausea|vomiting,Migraine,light_sensitivity|nausea|vomiting,train
+mock-0401,light_sensitivity|vomiting,Migraine,light_sensitivity|vomiting,test
+mock-0402,headache|nausea|sound_sensitivity|vomiting,Migraine,headache|nausea|sound_sensitivity|vomiting,train
+mock-0403,headache|vomiting,Migraine,headache|vomiting,train
+mock-0404,fatigue|light_sensitivity|vomiting,Migraine,fatigue|light_sensitivity|vomiting,validation
+mock-0405,dizziness|fatigue|headache|nausea|sound_sensitivity,Migraine,dizziness|fatigue|headache|nausea|sound_sensitivity,train
+mock-0406,fatigue|headache|sound_sensitivity,Migraine,fatigue|headache|sound_sensitivity,validation
+mock-0407,dizziness|fatigue|sound_sensitivity,Migraine,dizziness|fatigue|sound_sensitivity,train
+mock-0408,dizziness|nausea|vomiting,Migraine,dizziness|nausea|vomiting,test
+mock-0409,dizziness|light_sensitivity|nausea|sound_sensitivity,Migraine,dizziness|light_sensitivity|nausea|sound_sensitivity,validation
+mock-0410,light_sensitivity|sound_sensitivity,Migraine,light_sensitivity|sound_sensitivity,train
+mock-0411,dizziness|headache|sound_sensitivity,Migraine,dizziness|headache|sound_sensitivity,train
+mock-0412,headache|light_sensitivity|nausea,Migraine,headache|light_sensitivity|nausea,validation
+mock-0413,light_sensitivity|vomiting,Migraine,light_sensitivity|vomiting,test
+mock-0414,nausea|vomiting,Migraine,nausea|vomiting,test
+mock-0415,fatigue|light_sensitivity|sound_sensitivity|vomiting,Migraine,fatigue|light_sensitivity|sound_sensitivity|vomiting,test
+mock-0416,dizziness|fatigue|headache|nausea|sound_sensitivity,Migraine,dizziness|fatigue|headache|nausea|sound_sensitivity,train
+mock-0417,fatigue|headache|sneezing|vomiting,Migraine,fatigue|headache|sneezing|vomiting,train
+mock-0418,light_sensitivity|neck_tension,Migraine,light_sensitivity|neck_tension,validation
+mock-0419,dizziness|headache|nausea,Migraine,dizziness|headache|nausea,train
+mock-0420,dizziness|headache|nausea|sound_sensitivity,Migraine,dizziness|headache|nausea|sound_sensitivity,train
+mock-0421,nausea,Migraine,nausea,test
+mock-0422,body_aches|headache|sound_sensitivity,Migraine,body_aches|headache|sound_sensitivity,train
+mock-0423,headache|light_sensitivity|sound_sensitivity,Migraine,headache|light_sensitivity|sound_sensitivity,validation
+mock-0424,headache|light_sensitivity|vomiting,Migraine,headache|light_sensitivity|vomiting,test
+mock-0425,fatigue|light_sensitivity|vomiting,Migraine,fatigue|light_sensitivity|vomiting,validation
+mock-0426,headache|light_sensitivity|nausea,Migraine,headache|light_sensitivity|nausea,validation
+mock-0427,headache|nausea,Migraine,headache|nausea,test
+mock-0428,fatigue|nausea|sound_sensitivity,Migraine,fatigue|nausea|sound_sensitivity,validation
+mock-0429,light_sensitivity,Migraine,light_sensitivity,train
+mock-0430,fatigue|headache|light_sensitivity|sound_sensitivity|vomiting,Migraine,fatigue|headache|light_sensitivity|sound_sensitivity|vomiting,train
+mock-0431,dizziness|fatigue|headache|light_sensitivity|sound_sensitivity,Migraine,dizziness|fatigue|headache|light_sensitivity|sound_sensitivity,test
+mock-0432,dizziness|headache|light_sensitivity|sound_sensitivity,Migraine,dizziness|headache|light_sensitivity|sound_sensitivity,test
+mock-0433,dizziness|fatigue|light_sensitivity|nausea,Migraine,dizziness|fatigue|light_sensitivity|nausea,train
+mock-0434,dizziness|fatigue|headache|light_sensitivity|nausea,Migraine,dizziness|fatigue|headache|light_sensitivity|nausea,train
+mock-0435,diarrhea|sound_sensitivity|vomiting,Migraine,diarrhea|sound_sensitivity|vomiting,train
+mock-0436,dizziness|light_sensitivity|sound_sensitivity,Migraine,dizziness|light_sensitivity|sound_sensitivity,train
+mock-0437,headache|sound_sensitivity,Migraine,headache|sound_sensitivity,train
+mock-0438,headache|sound_sensitivity,Migraine,headache|sound_sensitivity,train
+mock-0439,dizziness|light_sensitivity|nausea|vomiting,Migraine,dizziness|light_sensitivity|nausea|vomiting,validation
+mock-0440,nausea,Migraine,nausea,test
+mock-0441,headache|light_sensitivity,Migraine,headache|light_sensitivity,train
+mock-0442,dizziness|fatigue|headache|sound_sensitivity,Migraine,dizziness|fatigue|headache|sound_sensitivity,test
+mock-0443,fatigue|nausea|vomiting,Migraine,fatigue|nausea|vomiting,train
+mock-0444,light_sensitivity|nausea,Migraine,light_sensitivity|nausea,train
+mock-0445,headache|light_sensitivity|sound_sensitivity|vomiting,Migraine,headache|light_sensitivity|sound_sensitivity|vomiting,test
+mock-0446,light_sensitivity,Migraine,light_sensitivity,train
+mock-0447,headache|sound_sensitivity|vomiting,Migraine,headache|sound_sensitivity|vomiting,train
+mock-0448,dizziness|fatigue|sound_sensitivity,Migraine,dizziness|fatigue|sound_sensitivity,train
+mock-0449,headache|vomiting,Migraine,headache|vomiting,train
+mock-0450,light_sensitivity|nausea|sound_sensitivity|vomiting,Migraine,light_sensitivity|nausea|sound_sensitivity|vomiting,train
+mock-0451,dizziness|fatigue|light_sensitivity|nausea|sound_sensitivity,Migraine,dizziness|fatigue|light_sensitivity|nausea|sound_sensitivity,train
+mock-0452,nausea|vomiting,Migraine,nausea|vomiting,test
+mock-0453,light_sensitivity|nausea|sound_sensitivity|vomiting,Migraine,light_sensitivity|nausea|sound_sensitivity|vomiting,train
+mock-0454,fatigue|headache|nausea,Migraine,fatigue|headache|nausea,train
+mock-0455,headache|light_sensitivity|nausea,Migraine,headache|light_sensitivity|nausea,validation
+mock-0456,dizziness|head_pressure|nausea,Migraine,dizziness|head_pressure|nausea,train
+mock-0457,fatigue|light_sensitivity|nausea|sound_sensitivity,Migraine,fatigue|light_sensitivity|nausea|sound_sensitivity,validation
+mock-0458,fatigue|sound_sensitivity|vomiting,Migraine,fatigue|sound_sensitivity|vomiting,train
+mock-0459,dizziness|fever|light_sensitivity|nausea|sound_sensitivity,Migraine,dizziness|fever|light_sensitivity|nausea|sound_sensitivity,validation
+mock-0460,dizziness|headache|nausea|sound_sensitivity|vomiting,Migraine,dizziness|headache|nausea|sound_sensitivity|vomiting,train
+mock-0461,body_aches|light_sensitivity|nausea|sound_sensitivity,Migraine,body_aches|light_sensitivity|nausea|sound_sensitivity,validation
+mock-0462,light_sensitivity|sound_sensitivity,Migraine,light_sensitivity|sound_sensitivity,train
+mock-0463,fatigue|head_pressure|light_sensitivity|sound_sensitivity|vomiting,Migraine,fatigue|head_pressure|light_sensitivity|sound_sensitivity|vomiting,train
+mock-0464,light_sensitivity,Migraine,light_sensitivity,train
+mock-0465,light_sensitivity|nausea|vomiting,Migraine,light_sensitivity|nausea|vomiting,train
+mock-0466,abdominal_cramps|sound_sensitivity|vomiting,Migraine,abdominal_cramps|sound_sensitivity|vomiting,validation
+mock-0467,headache|light_sensitivity|sound_sensitivity,Migraine,headache|light_sensitivity|sound_sensitivity,validation
+mock-0468,dizziness|fatigue|light_sensitivity,Migraine,dizziness|fatigue|light_sensitivity,validation
+mock-0469,fatigue|light_sensitivity|sound_sensitivity|vomiting,Migraine,fatigue|light_sensitivity|sound_sensitivity|vomiting,test
+mock-0470,fatigue|sound_sensitivity|vomiting,Migraine,fatigue|sound_sensitivity|vomiting,train
+mock-0471,cough|sound_sensitivity|vomiting,Migraine,cough|sound_sensitivity|vomiting,train
+mock-0472,dizziness|headache|neck_tension,Migraine,dizziness|headache|neck_tension,train
+mock-0473,fatigue|nausea,Migraine,fatigue|nausea,train
+mock-0474,dizziness|nausea|sound_sensitivity|vomiting,Migraine,dizziness|nausea|sound_sensitivity|vomiting,train
+mock-0475,headache|light_sensitivity|nausea|vomiting,Migraine,headache|light_sensitivity|nausea|vomiting,train
+mock-0476,dizziness|fatigue|headache|nausea|sound_sensitivity,Migraine,dizziness|fatigue|headache|nausea|sound_sensitivity,train
+mock-0477,fatigue|headache,Migraine,fatigue|headache,test
+mock-0478,fatigue|sound_sensitivity|vomiting,Migraine,fatigue|sound_sensitivity|vomiting,train
+mock-0479,nausea|sound_sensitivity,Migraine,nausea|sound_sensitivity,train
+mock-0480,fever|light_sensitivity|nausea|sound_sensitivity,Migraine,fever|light_sensitivity|nausea|sound_sensitivity,train
+mock-0481,diarrhea|fatigue|fever|light_sensitivity|nausea,Gastroenteritis,diarrhea|fatigue|fever|light_sensitivity|nausea,train
+mock-0482,abdominal_cramps|fatigue|headache|nausea|vomiting,Gastroenteritis,abdominal_cramps|fatigue|headache|nausea|vomiting,train
+mock-0483,diarrhea|dizziness|fatigue|fever,Gastroenteritis,diarrhea|dizziness|fatigue|fever,train
+mock-0484,abdominal_cramps|headache|nausea|vomiting,Gastroenteritis,abdominal_cramps|headache|nausea|vomiting,train
+mock-0485,abdominal_cramps|nausea|vomiting,Gastroenteritis,abdominal_cramps|nausea|vomiting,train
+mock-0486,abdominal_cramps|fever|headache,Gastroenteritis,abdominal_cramps|fever|headache,validation
+mock-0487,fatigue|fever|nausea,Gastroenteritis,fatigue|fever|nausea,train
+mock-0488,abdominal_cramps|diarrhea,Gastroenteritis,abdominal_cramps|diarrhea,train
+mock-0489,vomiting,Gastroenteritis,vomiting,validation
+mock-0490,abdominal_cramps|diarrhea|fever|headache|vomiting,Gastroenteritis,abdominal_cramps|diarrhea|fever|headache|vomiting,validation
+mock-0491,abdominal_cramps|diarrhea|fatigue|vomiting,Gastroenteritis,abdominal_cramps|diarrhea|fatigue|vomiting,train
+mock-0492,abdominal_cramps|headache|vomiting,Gastroenteritis,abdominal_cramps|headache|vomiting,train
+mock-0493,diarrhea|fatigue,Gastroenteritis,diarrhea|fatigue,train
+mock-0494,fever|headache|nausea,Gastroenteritis,fever|headache|nausea,train
+mock-0495,abdominal_cramps|fatigue|fever,Gastroenteritis,abdominal_cramps|fatigue|fever,train
+mock-0496,abdominal_cramps|fatigue|fever|nausea,Gastroenteritis,abdominal_cramps|fatigue|fever|nausea,validation
+mock-0497,headache|vomiting,Gastroenteritis,headache|vomiting,train
+mock-0498,abdominal_cramps|headache|nausea|sound_sensitivity,Gastroenteritis,abdominal_cramps|headache|nausea|sound_sensitivity,test
+mock-0499,abdominal_cramps|fatigue|headache,Gastroenteritis,abdominal_cramps|fatigue|headache,train
+mock-0500,abdominal_cramps|diarrhea|fatigue|nausea,Gastroenteritis,abdominal_cramps|diarrhea|fatigue|nausea,test
+mock-0501,fatigue|nausea|vomiting,Gastroenteritis,fatigue|nausea|vomiting,train
+mock-0502,abdominal_cramps|cough|diarrhea|nausea,Gastroenteritis,abdominal_cramps|cough|diarrhea|nausea,train
+mock-0503,diarrhea|fever|nausea,Gastroenteritis,diarrhea|fever|nausea,test
+mock-0504,fatigue|fever|itchy_eyes|vomiting,Gastroenteritis,fatigue|fever|itchy_eyes|vomiting,validation
+mock-0505,abdominal_cramps|vomiting,Gastroenteritis,abdominal_cramps|vomiting,validation
+mock-0506,abdominal_cramps,Gastroenteritis,abdominal_cramps,train
+mock-0507,abdominal_cramps|diarrhea|fever|headache|nausea|neck_tension,Gastroenteritis,abdominal_cramps|diarrhea|fever|headache|nausea|neck_tension,train
+mock-0508,nausea,Gastroenteritis,nausea,test
+mock-0509,diarrhea|vomiting,Gastroenteritis,diarrhea|vomiting,validation
+mock-0510,fatigue|light_sensitivity|nausea,Gastroenteritis,fatigue|light_sensitivity|nausea,train
+mock-0511,diarrhea|fatigue|fever,Gastroenteritis,diarrhea|fatigue|fever,test
+mock-0512,abdominal_cramps|diarrhea,Gastroenteritis,abdominal_cramps|diarrhea,train
+mock-0513,abdominal_cramps|diarrhea|vomiting,Gastroenteritis,abdominal_cramps|diarrhea|vomiting,train
+mock-0514,headache|vomiting,Gastroenteritis,headache|vomiting,train
+mock-0515,abdominal_cramps|nausea|vomiting,Gastroenteritis,abdominal_cramps|nausea|vomiting,train
+mock-0516,nausea,Gastroenteritis,nausea,test
+mock-0517,abdominal_cramps|fatigue|fever|nausea|vomiting,Gastroenteritis,abdominal_cramps|fatigue|fever|nausea|vomiting,train
+mock-0518,abdominal_cramps|nausea|vomiting,Gastroenteritis,abdominal_cramps|nausea|vomiting,train
+mock-0519,abdominal_cramps|diarrhea|vomiting,Gastroenteritis,abdominal_cramps|diarrhea|vomiting,train
+mock-0520,abdominal_cramps|diarrhea|fatigue|headache|neck_tension,Gastroenteritis,abdominal_cramps|diarrhea|fatigue|headache|neck_tension,train
+mock-0521,abdominal_cramps|diarrhea|fatigue|headache|sneezing|vomiting,Gastroenteritis,abdominal_cramps|diarrhea|fatigue|headache|sneezing|vomiting,train
+mock-0522,abdominal_cramps|congestion|fever|nausea,Gastroenteritis,abdominal_cramps|congestion|fever|nausea,test
+mock-0523,fever|nausea,Gastroenteritis,fever|nausea,test
+mock-0524,abdominal_cramps|fatigue|headache|vomiting,Gastroenteritis,abdominal_cramps|fatigue|headache|vomiting,validation
+mock-0525,abdominal_cramps|congestion|nausea,Gastroenteritis,abdominal_cramps|congestion|nausea,train
+mock-0526,abdominal_cramps|nausea|vomiting,Gastroenteritis,abdominal_cramps|nausea|vomiting,train
+mock-0527,congestion|diarrhea|fever|headache|nausea|vomiting,Gastroenteritis,congestion|diarrhea|fever|headache|nausea|vomiting,validation
+mock-0528,abdominal_cramps|vomiting,Gastroenteritis,abdominal_cramps|vomiting,validation
+mock-0529,diarrhea|fever|headache|nausea,Gastroenteritis,diarrhea|fever|headache|nausea,train
+mock-0530,headache|vomiting,Gastroenteritis,headache|vomiting,train
+mock-0531,abdominal_cramps|diarrhea|headache|nausea,Gastroenteritis,abdominal_cramps|diarrhea|headache|nausea,test
+mock-0532,abdominal_cramps|diarrhea|fatigue|headache,Gastroenteritis,abdominal_cramps|diarrhea|fatigue|headache,train
+mock-0533,diarrhea|fatigue,Gastroenteritis,diarrhea|fatigue,train
+mock-0534,abdominal_cramps|vomiting,Gastroenteritis,abdominal_cramps|vomiting,validation
+mock-0535,diarrhea|headache,Gastroenteritis,diarrhea|headache,train
+mock-0536,body_aches|diarrhea,Gastroenteritis,body_aches|diarrhea,train
+mock-0537,abdominal_cramps,Gastroenteritis,abdominal_cramps,train
+mock-0538,diarrhea,Gastroenteritis,diarrhea,train
+mock-0539,abdominal_cramps|diarrhea|fatigue|fever|nausea,Gastroenteritis,abdominal_cramps|diarrhea|fatigue|fever|nausea,train
+mock-0540,diarrhea|fatigue|sore_throat|vomiting,Gastroenteritis,diarrhea|fatigue|sore_throat|vomiting,train
+mock-0541,nausea,Gastroenteritis,nausea,test
+mock-0542,diarrhea|fatigue,Gastroenteritis,diarrhea|fatigue,train
+mock-0543,diarrhea|dizziness|fatigue|vomiting,Gastroenteritis,diarrhea|dizziness|fatigue|vomiting,train
+mock-0544,abdominal_cramps|fever|headache|vomiting,Gastroenteritis,abdominal_cramps|fever|headache|vomiting,test
+mock-0545,diarrhea|fever|light_sensitivity|nausea|vomiting,Gastroenteritis,diarrhea|fever|light_sensitivity|nausea|vomiting,train
+mock-0546,vomiting,Gastroenteritis,vomiting,validation
+mock-0547,diarrhea|nausea|vomiting,Gastroenteritis,diarrhea|nausea|vomiting,test
+mock-0548,abdominal_cramps|diarrhea|fatigue|vomiting,Gastroenteritis,abdominal_cramps|diarrhea|fatigue|vomiting,train
+mock-0549,dizziness|vomiting,Gastroenteritis,dizziness|vomiting,test
+mock-0550,cough|diarrhea|headache|nausea|vomiting,Gastroenteritis,cough|diarrhea|headache|nausea|vomiting,train
+mock-0551,abdominal_cramps|diarrhea|fatigue|vomiting,Gastroenteritis,abdominal_cramps|diarrhea|fatigue|vomiting,train
+mock-0552,vomiting,Gastroenteritis,vomiting,validation
+mock-0553,fatigue|nausea|vomiting,Gastroenteritis,fatigue|nausea|vomiting,train
+mock-0554,nausea,Gastroenteritis,nausea,test
+mock-0555,diarrhea|nausea|vomiting,Gastroenteritis,diarrhea|nausea|vomiting,test
+mock-0556,diarrhea|fatigue|vomiting,Gastroenteritis,diarrhea|fatigue|vomiting,train
+mock-0557,fatigue|vomiting,Gastroenteritis,fatigue|vomiting,validation
+mock-0558,nausea,Gastroenteritis,nausea,test
+mock-0559,abdominal_cramps|diarrhea|dizziness|fatigue|fever,Gastroenteritis,abdominal_cramps|diarrhea|dizziness|fatigue|fever,train
+mock-0560,diarrhea|fatigue|vomiting,Gastroenteritis,diarrhea|fatigue|vomiting,train
+mock-0561,abdominal_cramps,Gastroenteritis,abdominal_cramps,train
+mock-0562,abdominal_cramps|body_aches|diarrhea|fever|headache|nausea,Gastroenteritis,abdominal_cramps|body_aches|diarrhea|fever|headache|nausea,train
+mock-0563,nausea,Gastroenteritis,nausea,test
+mock-0564,diarrhea|fatigue|headache|vomiting,Gastroenteritis,diarrhea|fatigue|headache|vomiting,train
+mock-0565,diarrhea,Gastroenteritis,diarrhea,train
+mock-0566,abdominal_cramps|diarrhea|fever|nausea|neck_tension,Gastroenteritis,abdominal_cramps|diarrhea|fever|nausea|neck_tension,train
+mock-0567,abdominal_cramps,Gastroenteritis,abdominal_cramps,train
+mock-0568,diarrhea|headache|nausea,Gastroenteritis,diarrhea|headache|nausea,validation
+mock-0569,abdominal_cramps|nausea,Gastroenteritis,abdominal_cramps|nausea,train
+mock-0570,nausea,Gastroenteritis,nausea,test
+mock-0571,abdominal_cramps|diarrhea|fever,Gastroenteritis,abdominal_cramps|diarrhea|fever,train
+mock-0572,headache|nausea,Gastroenteritis,headache|nausea,test
+mock-0573,diarrhea|nausea|vomiting,Gastroenteritis,diarrhea|nausea|vomiting,test
+mock-0574,fatigue|nausea|vomiting,Gastroenteritis,fatigue|nausea|vomiting,train
+mock-0575,diarrhea|fatigue|fever|nausea,Gastroenteritis,diarrhea|fatigue|fever|nausea,test
+mock-0576,abdominal_cramps|fever|headache|sore_throat|vomiting,Gastroenteritis,abdominal_cramps|fever|headache|sore_throat|vomiting,test
+mock-0577,diarrhea|fever,Gastroenteritis,diarrhea|fever,train
+mock-0578,diarrhea|fever|nausea,Gastroenteritis,diarrhea|fever|nausea,test
+mock-0579,abdominal_cramps|diarrhea|fatigue|headache|vomiting,Gastroenteritis,abdominal_cramps|diarrhea|fatigue|headache|vomiting,validation
+mock-0580,abdominal_cramps|nausea|vomiting,Gastroenteritis,abdominal_cramps|nausea|vomiting,train
+mock-0581,diarrhea,Gastroenteritis,diarrhea,train
+mock-0582,abdominal_cramps|sneezing,Gastroenteritis,abdominal_cramps|sneezing,train
+mock-0583,vomiting,Gastroenteritis,vomiting,validation
+mock-0584,abdominal_cramps|diarrhea,Gastroenteritis,abdominal_cramps|diarrhea,train
+mock-0585,vomiting,Gastroenteritis,vomiting,validation
+mock-0586,abdominal_cramps|fatigue|fever|vomiting,Gastroenteritis,abdominal_cramps|fatigue|fever|vomiting,train
+mock-0587,abdominal_cramps,Gastroenteritis,abdominal_cramps,train
+mock-0588,diarrhea|fatigue|headache|vomiting,Gastroenteritis,diarrhea|fatigue|headache|vomiting,train
+mock-0589,abdominal_cramps|nausea|sound_sensitivity|vomiting,Gastroenteritis,abdominal_cramps|nausea|sound_sensitivity|vomiting,test
+mock-0590,abdominal_cramps|fever|headache,Gastroenteritis,abdominal_cramps|fever|headache,validation
+mock-0591,fever|headache|nausea|vomiting,Gastroenteritis,fever|headache|nausea|vomiting,train
+mock-0592,diarrhea|fever,Gastroenteritis,diarrhea|fever,train
+mock-0593,diarrhea|vomiting,Gastroenteritis,diarrhea|vomiting,validation
+mock-0594,abdominal_cramps|diarrhea|fever|nausea,Gastroenteritis,abdominal_cramps|diarrhea|fever|nausea,train
+mock-0595,fever|vomiting,Gastroenteritis,fever|vomiting,train
+mock-0596,abdominal_cramps|headache,Gastroenteritis,abdominal_cramps|headache,validation
+mock-0597,abdominal_cramps|fatigue,Gastroenteritis,abdominal_cramps|fatigue,validation
+mock-0598,abdominal_cramps|vomiting,Gastroenteritis,abdominal_cramps|vomiting,validation
+mock-0599,abdominal_cramps|diarrhea|nausea,Gastroenteritis,abdominal_cramps|diarrhea|nausea,validation
+mock-0600,diarrhea|fatigue,Gastroenteritis,diarrhea|fatigue,train
+mock-0601,neck_tension,Tension-type headache,neck_tension,train
+mock-0602,headache|neck_tension,Tension-type headache,headache|neck_tension,train
+mock-0603,fatigue|nausea|sore_throat,Tension-type headache,fatigue|nausea|sore_throat,train
+mock-0604,cough|dizziness|fatigue|nausea,Tension-type headache,cough|dizziness|fatigue|nausea,train
+mock-0605,nausea|neck_tension,Tension-type headache,nausea|neck_tension,train
+mock-0606,headache,Tension-type headache,headache,train
+mock-0607,dizziness|fatigue|head_pressure|headache,Tension-type headache,dizziness|fatigue|head_pressure|headache,train
+mock-0608,dizziness|fatigue|headache|nausea,Tension-type headache,dizziness|fatigue|headache|nausea,validation
+mock-0609,fatigue|head_pressure|headache|sound_sensitivity,Tension-type headache,fatigue|head_pressure|headache|sound_sensitivity,train
+mock-0610,headache|nausea|neck_tension,Tension-type headache,headache|nausea|neck_tension,train
+mock-0611,fatigue|sound_sensitivity,Tension-type headache,fatigue|sound_sensitivity,validation
+mock-0612,fatigue|sound_sensitivity,Tension-type headache,fatigue|sound_sensitivity,validation
+mock-0613,dizziness|fatigue|fever|headache|nausea,Tension-type headache,dizziness|fatigue|fever|headache|nausea,validation
+mock-0614,head_pressure|headache|neck_tension|sound_sensitivity,Tension-type headache,head_pressure|headache|neck_tension|sound_sensitivity,train
+mock-0615,dizziness|fatigue|neck_tension|sound_sensitivity,Tension-type headache,dizziness|fatigue|neck_tension|sound_sensitivity,train
+mock-0616,dizziness|headache|light_sensitivity|nausea|neck_tension,Tension-type headache,dizziness|headache|light_sensitivity|nausea|neck_tension,train
+mock-0617,head_pressure,Tension-type headache,head_pressure,train
+mock-0618,fatigue|sore_throat,Tension-type headache,fatigue|sore_throat,train
+mock-0619,head_pressure|neck_tension,Tension-type headache,head_pressure|neck_tension,train
+mock-0620,head_pressure|headache|neck_tension,Tension-type headache,head_pressure|headache|neck_tension,validation
+mock-0621,congestion|fatigue|headache|nausea|sound_sensitivity,Tension-type headache,congestion|fatigue|headache|nausea|sound_sensitivity,train
+mock-0622,dizziness|headache|nausea,Tension-type headache,dizziness|headache|nausea,train
+mock-0623,fatigue|head_pressure|nausea|neck_tension,Tension-type headache,fatigue|head_pressure|nausea|neck_tension,train
+mock-0624,fatigue|head_pressure|headache|sneezing|sound_sensitivity,Tension-type headache,fatigue|head_pressure|headache|sneezing|sound_sensitivity,train
+mock-0625,dizziness|fatigue|head_pressure|headache|light_sensitivity|sound_sensitivity,Tension-type headache,dizziness|fatigue|head_pressure|headache|light_sensitivity|sound_sensitivity,train
+mock-0626,head_pressure|headache|sound_sensitivity,Tension-type headache,head_pressure|headache|sound_sensitivity,validation
+mock-0627,dizziness|fatigue|headache|sound_sensitivity,Tension-type headache,dizziness|fatigue|headache|sound_sensitivity,test
+mock-0628,fatigue|neck_tension|sound_sensitivity,Tension-type headache,fatigue|neck_tension|sound_sensitivity,train
+mock-0629,fatigue,Tension-type headache,fatigue,train
+mock-0630,dizziness|fatigue|neck_tension|sound_sensitivity,Tension-type headache,dizziness|fatigue|neck_tension|sound_sensitivity,train
+mock-0631,neck_tension,Tension-type headache,neck_tension,train
+mock-0632,fatigue|headache,Tension-type headache,fatigue|headache,test
+mock-0633,abdominal_cramps|head_pressure,Tension-type headache,abdominal_cramps|head_pressure,train
+mock-0634,fatigue|head_pressure|nausea|sound_sensitivity,Tension-type headache,fatigue|head_pressure|nausea|sound_sensitivity,validation
+mock-0635,fatigue|head_pressure|headache,Tension-type headache,fatigue|head_pressure|headache,train
+mock-0636,fatigue|neck_tension,Tension-type headache,fatigue|neck_tension,validation
+mock-0637,fatigue|neck_tension,Tension-type headache,fatigue|neck_tension,validation
+mock-0638,headache|sneezing|sound_sensitivity,Tension-type headache,headache|sneezing|sound_sensitivity,validation
+mock-0639,head_pressure,Tension-type headache,head_pressure,train
+mock-0640,dizziness|fatigue|nausea|neck_tension,Tension-type headache,dizziness|fatigue|nausea|neck_tension,test
+mock-0641,dizziness|head_pressure|nausea,Tension-type headache,dizziness|head_pressure|nausea,train
+mock-0642,fatigue|head_pressure|neck_tension|sound_sensitivity,Tension-type headache,fatigue|head_pressure|neck_tension|sound_sensitivity,test
+mock-0643,nausea|neck_tension,Tension-type headache,nausea|neck_tension,train
+mock-0644,fatigue|head_pressure|headache|nausea,Tension-type headache,fatigue|head_pressure|headache|nausea,train
+mock-0645,diarrhea|fatigue|headache|neck_tension|sound_sensitivity,Tension-type headache,diarrhea|fatigue|headache|neck_tension|sound_sensitivity,train
+mock-0646,cough|dizziness|fatigue|head_pressure|neck_tension,Tension-type headache,cough|dizziness|fatigue|head_pressure|neck_tension,train
+mock-0647,fatigue|nausea|sound_sensitivity,Tension-type headache,fatigue|nausea|sound_sensitivity,validation
+mock-0648,fatigue|head_pressure|neck_tension,Tension-type headache,fatigue|head_pressure|neck_tension,validation
+mock-0649,headache|nausea|neck_tension,Tension-type headache,headache|nausea|neck_tension,train
+mock-0650,head_pressure|nausea,Tension-type headache,head_pressure|nausea,test
+mock-0651,dizziness|fatigue|neck_tension|sound_sensitivity,Tension-type headache,dizziness|fatigue|neck_tension|sound_sensitivity,train
+mock-0652,diarrhea|head_pressure|headache|neck_tension,Tension-type headache,diarrhea|head_pressure|headache|neck_tension,train
+mock-0653,dizziness|fatigue|head_pressure|nausea|neck_tension,Tension-type headache,dizziness|fatigue|head_pressure|nausea|neck_tension,test
+mock-0654,nausea|neck_tension|sound_sensitivity,Tension-type headache,nausea|neck_tension|sound_sensitivity,train
+mock-0655,dizziness|fatigue|head_pressure|headache,Tension-type headache,dizziness|fatigue|head_pressure|headache,train
+mock-0656,dizziness|fatigue|head_pressure|headache|nausea,Tension-type headache,dizziness|fatigue|head_pressure|headache|nausea,train
+mock-0657,cough|dizziness|head_pressure|nausea|neck_tension,Tension-type headache,cough|dizziness|head_pressure|nausea|neck_tension,train
+mock-0658,fatigue|headache|sound_sensitivity,Tension-type headache,fatigue|headache|sound_sensitivity,validation
+mock-0659,fatigue,Tension-type headache,fatigue,train
+mock-0660,dizziness|headache,Tension-type headache,dizziness|headache,test
+mock-0661,head_pressure,Tension-type headache,head_pressure,train
+mock-0662,fatigue,Tension-type headache,fatigue,train
+mock-0663,cough|dizziness|fatigue|head_pressure,Tension-type headache,cough|dizziness|fatigue|head_pressure,test
+mock-0664,dizziness|fatigue|head_pressure|headache,Tension-type headache,dizziness|fatigue|head_pressure|headache,train
+mock-0665,dizziness|fatigue|head_pressure|headache|runny_nose|sound_sensitivity,Tension-type headache,dizziness|fatigue|head_pressure|headache|runny_nose|sound_sensitivity,train
+mock-0666,head_pressure|headache|neck_tension|sound_sensitivity,Tension-type headache,head_pressure|headache|neck_tension|sound_sensitivity,train
+mock-0667,dizziness|head_pressure|nausea|neck_tension,Tension-type headache,dizziness|head_pressure|nausea|neck_tension,train
+mock-0668,cough|head_pressure|headache|sound_sensitivity,Tension-type headache,cough|head_pressure|headache|sound_sensitivity,train
+mock-0669,head_pressure|headache|neck_tension,Tension-type headache,head_pressure|headache|neck_tension,validation
+mock-0670,neck_tension,Tension-type headache,neck_tension,train
+mock-0671,nausea|neck_tension,Tension-type headache,nausea|neck_tension,train
+mock-0672,body_aches|fatigue|headache|neck_tension,Tension-type headache,body_aches|fatigue|headache|neck_tension,test
+mock-0673,fatigue|headache|nausea,Tension-type headache,fatigue|headache|nausea,train
+mock-0674,head_pressure|headache|neck_tension,Tension-type headache,head_pressure|headache|neck_tension,validation
+mock-0675,fatigue|headache|neck_tension,Tension-type headache,fatigue|headache|neck_tension,validation
+mock-0676,dizziness|headache|sound_sensitivity,Tension-type headache,dizziness|headache|sound_sensitivity,train
+mock-0677,fatigue|head_pressure,Tension-type headache,fatigue|head_pressure,test
+mock-0678,fatigue|sound_sensitivity,Tension-type headache,fatigue|sound_sensitivity,validation
+mock-0679,fatigue|head_pressure|neck_tension|sound_sensitivity,Tension-type headache,fatigue|head_pressure|neck_tension|sound_sensitivity,test
+mock-0680,body_aches|dizziness|headache|sound_sensitivity,Tension-type headache,body_aches|dizziness|headache|sound_sensitivity,train
+mock-0681,fatigue|head_pressure|headache,Tension-type headache,fatigue|head_pressure|headache,train
+mock-0682,dizziness|fatigue|headache,Tension-type headache,dizziness|fatigue|headache,test
+mock-0683,nausea|neck_tension,Tension-type headache,nausea|neck_tension,train
+mock-0684,fatigue|headache|neck_tension,Tension-type headache,fatigue|headache|neck_tension,validation
+mock-0685,fatigue|head_pressure|nausea|neck_tension|sound_sensitivity,Tension-type headache,fatigue|head_pressure|nausea|neck_tension|sound_sensitivity,validation
+mock-0686,dizziness|itchy_eyes|neck_tension,Tension-type headache,dizziness|itchy_eyes|neck_tension,train
+mock-0687,fatigue|neck_tension|sound_sensitivity,Tension-type headache,fatigue|neck_tension|sound_sensitivity,train
+mock-0688,fatigue|headache|neck_tension,Tension-type headache,fatigue|headache|neck_tension,validation
+mock-0689,fatigue,Tension-type headache,fatigue,train
+mock-0690,fatigue|headache|nausea|sound_sensitivity,Tension-type headache,fatigue|headache|nausea|sound_sensitivity,test
+mock-0691,fatigue|head_pressure|itchy_eyes|neck_tension,Tension-type headache,fatigue|head_pressure|itchy_eyes|neck_tension,train
+mock-0692,head_pressure|headache,Tension-type headache,head_pressure|headache,train
+mock-0693,head_pressure|nausea|sound_sensitivity,Tension-type headache,head_pressure|nausea|sound_sensitivity,train
+mock-0694,fatigue|head_pressure|headache|nausea|sound_sensitivity,Tension-type headache,fatigue|head_pressure|headache|nausea|sound_sensitivity,train
+mock-0695,dizziness|head_pressure|headache|neck_tension,Tension-type headache,dizziness|head_pressure|headache|neck_tension,train
+mock-0696,dizziness|fatigue|light_sensitivity|sound_sensitivity,Tension-type headache,dizziness|fatigue|light_sensitivity|sound_sensitivity,validation
+mock-0697,cough|head_pressure|neck_tension,Tension-type headache,cough|head_pressure|neck_tension,train
+mock-0698,dizziness|fatigue|head_pressure|headache|sound_sensitivity,Tension-type headache,dizziness|fatigue|head_pressure|headache|sound_sensitivity,test
+mock-0699,head_pressure|headache|light_sensitivity|neck_tension|sound_sensitivity,Tension-type headache,head_pressure|headache|light_sensitivity|neck_tension|sound_sensitivity,train
+mock-0700,dizziness|fatigue|head_pressure|headache|sound_sensitivity,Tension-type headache,dizziness|fatigue|head_pressure|headache|sound_sensitivity,test
+mock-0701,neck_tension,Tension-type headache,neck_tension,train
+mock-0702,fatigue|head_pressure|neck_tension,Tension-type headache,fatigue|head_pressure|neck_tension,validation
+mock-0703,nausea|neck_tension,Tension-type headache,nausea|neck_tension,train
+mock-0704,dizziness|fatigue|head_pressure|neck_tension|sore_throat,Tension-type headache,dizziness|fatigue|head_pressure|neck_tension|sore_throat,test
+mock-0705,neck_tension,Tension-type headache,neck_tension,train
+mock-0706,dizziness|fatigue|headache|neck_tension,Tension-type headache,dizziness|fatigue|headache|neck_tension,test
+mock-0707,fatigue|headache,Tension-type headache,fatigue|headache,test
+mock-0708,headache,Tension-type headache,headache,train
+mock-0709,fatigue|headache,Tension-type headache,fatigue|headache,test
+mock-0710,headache|nausea,Tension-type headache,headache|nausea,test
+mock-0711,fatigue|head_pressure|headache,Tension-type headache,fatigue|head_pressure|headache,train
+mock-0712,headache|nausea|sound_sensitivity,Tension-type headache,headache|nausea|sound_sensitivity,validation
+mock-0713,dizziness|head_pressure|nausea|neck_tension,Tension-type headache,dizziness|head_pressure|nausea|neck_tension,train
+mock-0714,fatigue,Tension-type headache,fatigue,train
+mock-0715,fatigue|head_pressure|headache|sound_sensitivity,Tension-type headache,fatigue|head_pressure|headache|sound_sensitivity,train
+mock-0716,dizziness|fatigue|headache,Tension-type headache,dizziness|fatigue|headache,test
+mock-0717,dizziness|fatigue|head_pressure|nausea|neck_tension,Tension-type headache,dizziness|fatigue|head_pressure|nausea|neck_tension,test
+mock-0718,dizziness|fatigue|head_pressure|nausea|neck_tension,Tension-type headache,dizziness|fatigue|head_pressure|nausea|neck_tension,test
+mock-0719,fatigue|headache|neck_tension,Tension-type headache,fatigue|headache|neck_tension,validation
+mock-0720,fatigue|head_pressure|neck_tension|sound_sensitivity,Tension-type headache,fatigue|head_pressure|neck_tension|sound_sensitivity,test
