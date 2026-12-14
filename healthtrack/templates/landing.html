@@ -3,12 +3,12 @@
 
 {% block page_body %}
 <main id="main-content" class="landing-main" tabindex="-1">
-  <!-- Compact Hero (no AI-slop pill) -->
+  <!-- Compact Hero -->
   <section class="hero reveal is-visible" aria-labelledby="hero-heading">
     <div>
       <h1 id="hero-heading">Transparent symptom ranking, engineered to be audited.</h1>
       <p class="hero-lead">
-        Select or type symptoms to inspect three ranked fictional condition suggestions from a verified logistic regression model, with emergency overrides and stateless local JSON export.
+        Select or type symptoms to inspect three ranked educational condition suggestions from a verified machine learning model, with emergency overrides and stateless local JSON export.
       </p>
       <div class="hero-actions">
         <a class="btn-link" href="{{ url_for('main.checker') }}">Launch Symptom Checker &rarr;</a>
@@ -17,7 +17,7 @@
       <div class="hero-stats">
         <span><strong>6</strong> mock conditions</span>
         <span><strong>19</strong> symptoms</span>
-        <span><strong>0.00</strong> sklearn drift</span>
+        <span><strong>0.00</strong> export drift</span>
         <span><strong>44</strong> passing tests</span>
       </div>
     </div>
@@ -54,13 +54,44 @@
     </aside>
   </section>
 
-  <!-- Interactive Animated SVG Architecture Diagram -->
+  <!-- 1. Problem & Solution FIRST (prominent, clear on first look) -->
+  <section id="problem-solution" class="section reveal" aria-labelledby="ps-heading">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Why It Was Built</span>
+        <h2 id="ps-heading">The problem we solved</h2>
+        <p>Why ordinary symptom-checker demos fail users — and how HealthTrack AI fixes each gap.</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <article class="card card-problem">
+        <h3>The Problem</h3>
+        <ul>
+          <li><strong>Overlapping symptoms:</strong> Common conditions share symptoms like fatigue, cough, and headache, so a single predicted label misleads users.</li>
+          <li><strong>Black-box predictions:</strong> Opaque binary model files hide how inputs become scores and introduce security risks.</li>
+          <li><strong>Unsafe edge cases:</strong> Unvalidated forms fail silently on empty submissions, unknown terms, or urgent emergency phrases.</li>
+          <li><strong>Server-side data exposure:</strong> Storing user symptom history on a server creates unnecessary health-privacy risk.</li>
+        </ul>
+      </article>
+      <article class="card card-solution">
+        <h3>The HealthTrack AI Solution</h3>
+        <ul>
+          <li><strong>Ranked Top-3 Distribution:</strong> Always displays three ranked conditions with full-distribution confidence scores and plain-language guidance.</li>
+          <li><strong>Auditable Transparent Weights:</strong> Exports validated numeric weights with exact <code>0.00</code> parity against the trained model.</li>
+          <li><strong>Safety-First Guardrails:</strong> Emergency phrases immediately suppress scoring and surface urgent-help guidance; every error state is handled gracefully.</li>
+          <li><strong>Stateless Local Save:</strong> Results download directly in the browser as a JSON report with zero server storage.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. High-Level System Architecture (below Problem & Solution, zero .py filenames) -->
   <section id="how-it-works" class="section reveal" aria-labelledby="arch-heading">
     <div class="section-head">
       <div>
-        <span class="section-eyebrow">Interactive Architecture</span>
+        <span class="section-eyebrow">System Design</span>
         <h2 id="arch-heading">Interactive 4-stage architecture</h2>
-        <p>Click any node to inspect its exact module and contract, or simulate a live request flow.</p>
+        <p>High-level end-to-end system flow. Click any stage to inspect its role, or simulate a live request.</p>
       </div>
       <button type="button" id="arch-sim-btn" class="btn-sm">Simulate Flow &#9654;</button>
     </div>
@@ -68,14 +99,14 @@
     <div class="arch-shell">
       <div class="arch-toolbar">
         <div class="arch-legend">
-          <span><span class="legend-dot" style="background:#94a3b8;"></span>Offline Training Pipeline</span>
-          <span><span class="legend-dot" style="background:#0d9488;"></span>Live Flask Request</span>
-          <span><span class="legend-dot" style="background:#991b1b;"></span>Emergency Override</span>
+          <span><span class="legend-dot" style="background:#64748b;"></span>Offline Training Engine</span>
+          <span><span class="legend-dot" style="background:#0d9488;"></span>Live Prediction Pipeline</span>
+          <span><span class="legend-dot" style="background:#991b1b;"></span>Emergency Safety Branch</span>
         </div>
       </div>
 
       <div class="arch-svg-wrap">
-        <svg class="arch-svg" viewBox="0 0 920 280" role="img" aria-label="Interactive HealthTrack AI architecture diagram">
+        <svg class="arch-svg" viewBox="0 0 920 310" role="img" aria-label="High-level HealthTrack AI system architecture diagram">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
@@ -89,119 +120,98 @@
           </defs>
 
           <!-- Lane Labels -->
-          <text x="18" y="24" font-size="11" font-weight="700" fill="#64748b">OFFLINE PIPELINE (RUN ONCE)</text>
-          <text x="18" y="148" font-size="11" font-weight="700" fill="#0d9488">LIVE FLASK RUNTIME (POST /check)</text>
+          <text x="20" y="22" font-size="11" font-weight="700" fill="#64748b">OFFLINE TRAINING ENGINE (RUN ONCE)</text>
+          <text x="20" y="142" font-size="11" font-weight="700" fill="#0d9488">LIVE PREDICTION PIPELINE (PER REQUEST)</text>
 
-          <!-- Offline Edges -->
-          <path class="arch-edge" d="M 190 66 L 245 66" marker-end="url(#arrow)"/>
-          <path class="arch-edge" d="M 415 66 L 470 66" marker-end="url(#arrow)"/>
-          <path class="arch-edge" d="M 640 66 L 695 66" marker-end="url(#arrow)"/>
-          <!-- Model Artifact Feed to Runtime -->
-          <path class="arch-edge" d="M 780 98 L 780 124 L 555 124 L 555 162" marker-end="url(#arrow)"/>
+          <!-- Offline Connectors -->
+          <path class="arch-edge" d="M 190 64 L 245 64" marker-end="url(#arrow)"/>
+          <path class="arch-edge" d="M 415 64 L 470 64" marker-end="url(#arrow)"/>
+          <path class="arch-edge" d="M 640 64 L 695 64" marker-end="url(#arrow)"/>
+          <!-- Verified Model Feed into Live Scoring Engine -->
+          <path class="arch-edge" d="M 790 94 L 790 120 L 555 120 L 555 156" marker-end="url(#arrow)"/>
 
-          <!-- Runtime Edges -->
-          <path class="arch-edge runtime" d="M 220 194 L 275 194" marker-end="url(#arrow-teal)"/>
-          <path class="arch-edge alert" d="M 360 226 L 360 248 L 275 248" marker-end="url(#arrow-red)"/>
-          <path class="arch-edge runtime" d="M 445 194 L 470 194" marker-end="url(#arrow-teal)"/>
-          <path class="arch-edge runtime" d="M 640 194 L 695 194" marker-end="url(#arrow-teal)"/>
+          <!-- Live Connectors -->
+          <path class="arch-edge runtime" d="M 210 188 L 265 188" marker-end="url(#arrow-teal)"/>
+          <path class="arch-edge runtime" d="M 435 188 L 470 188" marker-end="url(#arrow-teal)"/>
+          <path class="arch-edge runtime" d="M 640 188 L 695 188" marker-end="url(#arrow-teal)"/>
+          <!-- Clean Emergency Branch to Dedicated Urgent Help Node -->
+          <path class="arch-edge alert" d="M 350 218 L 350 242" marker-end="url(#arrow-red)"/>
 
           <!-- Offline Nodes -->
-          <g class="arch-node is-active" data-node="profiles" tabindex="0" role="button" aria-label="Inspect profiles.json">
-            <rect x="20" y="36" width="170" height="60"/>
-            <text x="34" y="60" font-size="13" font-weight="700">profiles.json</text>
-            <text x="34" y="79" font-size="11" fill="#475569">6 classes · 19 symptoms</text>
+          <g class="arch-node is-active" data-node="profiles" tabindex="0" role="button" aria-label="Inspect Symptom Knowledge Base">
+            <rect x="20" y="34" width="170" height="60"/>
+            <text x="34" y="58" font-size="13" font-weight="700">Symptom Profiles</text>
+            <text x="34" y="77" font-size="11" fill="#475569">6 conditions · 19 terms</text>
           </g>
 
-          <g class="arch-node" data-node="generate" tabindex="0" role="button" aria-label="Inspect generate.py">
-            <rect x="245" y="36" width="170" height="60"/>
-            <text x="259" y="60" font-size="13" font-weight="700">generate.py</text>
-            <text x="259" y="79" font-size="11" fill="#475569">720 cases · grouped split</text>
+          <g class="arch-node" data-node="generate" tabindex="0" role="button" aria-label="Inspect Synthetic Dataset Generator">
+            <rect x="245" y="34" width="170" height="60"/>
+            <text x="259" y="58" font-size="13" font-weight="700">Dataset Generator</text>
+            <text x="259" y="77" font-size="11" fill="#475569">720 cases · zero leakage</text>
           </g>
 
-          <g class="arch-node" data-node="train" tabindex="0" role="button" aria-label="Inspect train.py">
-            <rect x="470" y="36" width="170" height="60"/>
-            <text x="484" y="60" font-size="13" font-weight="700">train.py</text>
-            <text x="484" y="79" font-size="11" fill="#475569">LogReg alpha=1.0 · ECE</text>
+          <g class="arch-node" data-node="train" tabindex="0" role="button" aria-label="Inspect Classifier Training">
+            <rect x="470" y="34" width="170" height="60"/>
+            <text x="484" y="58" font-size="13" font-weight="700">Classifier Training</text>
+            <text x="484" y="77" font-size="11" fill="#475569">Logistic Regression · ECE</text>
           </g>
 
-          <g class="arch-node" data-node="artifact" tabindex="0" role="button" aria-label="Inspect artifact.py">
-            <rect x="695" y="36" width="190" height="60"/>
-            <text x="709" y="60" font-size="13" font-weight="700">model.json</text>
-            <text x="709" y="79" font-size="11" fill="#475569">UTF-8 weights · 0.00 drift</text>
+          <g class="arch-node" data-node="artifact" tabindex="0" role="button" aria-label="Inspect Validated Model Artifact">
+            <rect x="695" y="34" width="195" height="60"/>
+            <text x="709" y="58" font-size="13" font-weight="700">Validated Model</text>
+            <text x="709" y="77" font-size="11" fill="#475569">Auditable JSON · 0.00 drift</text>
           </g>
 
-          <!-- Runtime Nodes -->
-          <g class="arch-node" data-node="input" tabindex="0" role="button" aria-label="Inspect input.py">
-            <rect x="20" y="164" width="200" height="60"/>
-            <text x="34" y="188" font-size="13" font-weight="700">POST /check &rarr; input.py</text>
-            <text x="34" y="207" font-size="11" fill="#475569">8 KiB · NFKC · aliases</text>
+          <!-- Live Pipeline Nodes -->
+          <g class="arch-node" data-node="input" tabindex="0" role="button" aria-label="Inspect Symptom Input & Validator">
+            <rect x="20" y="158" width="190" height="60"/>
+            <text x="34" y="182" font-size="13" font-weight="700">Input &amp; Validator</text>
+            <text x="34" y="201" font-size="11" fill="#475569">Normalize · aliases · bounds</text>
           </g>
 
-          <g class="arch-node is-urgent" data-node="urgent" tabindex="0" role="button" aria-label="Inspect urgency override">
-            <rect x="275" y="164" width="170" height="60"/>
-            <text x="289" y="188" font-size="13" font-weight="700">safety.py Guard</text>
-            <text x="289" y="207" font-size="11" fill="#991b1b">Urgent &rarr; 200 (no score)</text>
+          <g class="arch-node" data-node="safety" tabindex="0" role="button" aria-label="Inspect Safety Gate">
+            <rect x="265" y="158" width="170" height="60"/>
+            <text x="279" y="182" font-size="13" font-weight="700">Safety Gate</text>
+            <text x="279" y="201" font-size="11" fill="#475569">Checks urgent phrases first</text>
           </g>
 
-          <g class="arch-node" data-node="model" tabindex="0" role="button" aria-label="Inspect model.py">
-            <rect x="470" y="164" width="170" height="60"/>
-            <text x="484" y="188" font-size="13" font-weight="700">model.py + rank</text>
-            <text x="484" y="207" font-size="11" fill="#475569">Softmax &rarr; top-3 ties</text>
+          <g class="arch-node is-urgent" data-node="urgent" tabindex="0" role="button" aria-label="Inspect Emergency Override Screen">
+            <rect x="255" y="244" width="190" height="50"/>
+            <text x="269" y="266" font-size="12" font-weight="700">Urgent Help Notice</text>
+            <text x="269" y="283" font-size="10.5" fill="#991b1b">Scoring disabled immediately</text>
           </g>
 
-          <g class="arch-node" data-node="report" tabindex="0" role="button" aria-label="Inspect report.py">
-            <rect x="695" y="164" width="190" height="60"/>
-            <text x="709" y="188" font-size="13" font-weight="700">results.html + JSON</text>
-            <text x="709" y="207" font-size="11" fill="#475569">no-store · client download</text>
+          <g class="arch-node" data-node="model" tabindex="0" role="button" aria-label="Inspect Scoring & Top-3 Ranker">
+            <rect x="470" y="158" width="170" height="60"/>
+            <text x="484" y="182" font-size="13" font-weight="700">Scoring &amp; Ranker</text>
+            <text x="484" y="201" font-size="11" fill="#475569">Softmax · top-3 ordering</text>
+          </g>
+
+          <g class="arch-node" data-node="report" tabindex="0" role="button" aria-label="Inspect Results & Local Download">
+            <rect x="695" y="158" width="195" height="60"/>
+            <text x="709" y="182" font-size="13" font-weight="700">Results &amp; Local Save</text>
+            <text x="709" y="201" font-size="11" fill="#475569">Zero storage · JSON export</text>
           </g>
         </svg>
       </div>
 
       <div class="arch-inspector" aria-live="polite">
         <div>
-          <h3 id="arch-insp-title">data/profiles.json — Single Source of Truth</h3>
-          <p id="arch-insp-desc">Defines 6 fictional conditions, 19 sorted canonical symptom IDs, 5 explicit aliases, seed=42, and noise_prob=0.15.</p>
+          <h3 id="arch-insp-title">Symptom Profiles — Knowledge Base</h3>
+          <p id="arch-insp-desc">Defines 6 fictional conditions, 19 canonical symptoms, and common everyday aliases (such as "stuffy nose" for congestion) as the single source of truth.</p>
         </div>
-        <span id="arch-insp-badge" class="arch-meta-badge">Offline Config</span>
+        <span id="arch-insp-badge" class="arch-meta-badge">Offline Stage 1</span>
       </div>
     </div>
   </section>
 
-  <!-- Problem & Solution (Compact) -->
-  <section id="problem-solution" class="section reveal" aria-labelledby="ps-heading">
-    <div class="section-head">
-      <div>
-        <span class="section-eyebrow">Why It Was Built</span>
-        <h2 id="ps-heading">The problem we solved</h2>
-      </div>
-    </div>
-    <div class="two-col">
-      <article class="card card-problem">
-        <h3>The Problem</h3>
-        <ul>
-          <li>Overlapping symptoms make single-label guesses misleading.</li>
-          <li>Binary pickle models hide weights and carry code-execution risk.</li>
-          <li>Unchecked forms fail silently on empty, unknown, or urgent input.</li>
-        </ul>
-      </article>
-      <article class="card card-solution">
-        <h3>The Solution</h3>
-        <ul>
-          <li>Displays top-3 full-distribution scores with plain-language context.</li>
-          <li>Exports validated UTF-8 <code>model.json</code> with <code>0.00e+00</code> sklearn parity.</li>
-          <li>Emergency tokens override scoring; results save locally with zero storage.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- Model & Measured Metrics -->
+  <!-- 3. Model & Measured Metrics -->
   <section id="model-metrics" class="section reveal" aria-labelledby="metrics-heading">
     <div class="section-head">
       <div>
         <span class="section-eyebrow">Verified Metrics (Fictional Dataset)</span>
-        <h2 id="metrics-heading">LogisticRegression(alpha=1.0, solver="lbfgs")</h2>
-        <p>Held-out 144-row test split · Bayes ceiling: 74.3% · Train-frequency baseline: 16.7%.</p>
+        <h2 id="metrics-heading">Regularized Multiclass Logistic Regression</h2>
+        <p>Held-out 144-row test split · Analytical Bayes ceiling: 74.3% · Train-frequency baseline: 16.7%.</p>
       </div>
     </div>
 
@@ -224,31 +234,31 @@
       <div class="metric-card">
         <div class="metric-value">0.061</div>
         <div class="metric-label">5-Bin ECE</div>
-        <div class="metric-sub">0.00e+00 export parity</div>
+        <div class="metric-sub">0.00 export drift</div>
       </div>
     </div>
   </section>
 
-  <!-- How to Track & Bottom CTA -->
+  <!-- 4. How to Track & Bottom CTA -->
   <section id="how-to-use" class="section reveal" aria-labelledby="howto-heading">
     <div class="section-head">
       <div>
         <span class="section-eyebrow">How to Track &amp; Test</span>
-        <h2 id="howto-heading">Verify every requirement in the live checker</h2>
+        <h2 id="howto-heading">Verify every flow in the live checker</h2>
       </div>
     </div>
     <div class="grid-3" style="margin-bottom: 1.25rem;">
       <article class="card">
         <h3>1. Input &amp; Validation</h3>
-        <p>Submit empty for exact <code>422</code> validation, or pick/type symptoms with alias support.</p>
+        <p>Submit empty to see exact validation, or pick/type symptoms with everyday alias support.</p>
       </article>
       <article class="card">
         <h3>2. Ranked Results &amp; Save</h3>
-        <p>Inspect 3 conditions with confidence % and download <code>healthtrack-results.json</code>.</p>
+        <p>Inspect three ranked conditions with confidence % and download your local JSON report.</p>
       </article>
       <article class="card">
         <h3>3. Safety &amp; Error Guard</h3>
-        <p>Try <code>xyzzy</code> (<code>422</code> unable to predict) or <code>chest pain</code> (<code>200</code> urgency override).</p>
+        <p>Try unrecognized text for graceful fallback, or enter <em>chest pain</em> for the emergency override.</p>
       </article>
     </div>
 

@@ -31,44 +31,49 @@
 
   var ARCH_NODES = {
     profiles: {
-      title: "data/profiles.json — Single Source of Truth",
-      badge: "Offline Config",
-      desc: "Defines 6 fictional conditions, 19 sorted canonical symptom IDs, 5 explicit aliases, seed=42, and noise_prob=0.15."
+      title: "Symptom Profiles — Knowledge Base",
+      badge: "Offline Stage 1",
+      desc: "Defines 6 fictional conditions, 19 canonical symptoms, and common everyday aliases (such as 'stuffy nose' for congestion) as the single source of truth."
     },
     generate: {
-      title: "scripts/generate.py — Grouped Dataset & Bayes Posterior",
+      title: "Synthetic Dataset Generator",
       badge: "720 Cases · 0 Leakage",
-      desc: "Generates 720 deterministic cases (426 unique sets) split via 5-fold StratifiedGroupKFold (432 train / 144 val / 144 test) and exposes true_posterior()."
+      desc: "Creates 720 deterministic fictional cases and splits them into train (432), validation (144), and test (144) groups so no symptom pattern leaks across splits."
     },
     train: {
-      title: "scripts/train.py — Logistic Regression Trainer",
-      badge: "alpha=1.0 · lbfgs",
-      desc: "Fits LogisticRegression(alpha=1.0, solver='lbfgs', max_iter=1000) on train only, computes Top-1/Top-3/Macro-F1/5-bin ECE, and verifies 0.00e+00 parity."
+      title: "Multiclass Classifier Training",
+      badge: "Logistic Regression",
+      desc: "Fits a regularized multiclass model on training cases only, evaluates Top-1, Top-3, Macro F1, and calibration (ECE), and benchmarks against the analytical Bayes ceiling."
     },
     artifact: {
-      title: "healthtrack/artifact.py — Safe JSON Weights",
-      badge: "Zero Pickle",
-      desc: "Loads UTF-8 artifacts/model.json at startup; strictly validates schema_version=1, exact feature order, matrix dimensions, and finite float parameters."
+      title: "Validated Model Artifact",
+      badge: "Zero Pickle · 0.00 Drift",
+      desc: "Exports transparent numeric weights to a safe JSON format verified to match the trained model to 0.00 difference, with strict schema and dimension checks at startup."
     },
     input: {
-      title: "healthtrack/input.py + safety.py — Bounded Parser",
-      badge: "8 KiB · NFKC · Safety",
-      desc: "Checks body/token bounds, normalizes Unicode NFKC + aliases, and runs whole-token emergency phrase detection before any scoring."
+      title: "Symptom Input & Bounds Validator",
+      badge: "Step 1 · Live Request",
+      desc: "Enforces strict size limits (8 KiB, 500 characters, 32 items), normalizes text and aliases, and rejects empty submissions with clear recovery guidance."
+    },
+    safety: {
+      title: "Emergency Safety Gate",
+      badge: "Step 2 · Pre-Scoring",
+      desc: "Inspects normalized whole tokens for urgent phrases before any model scoring occurs. Safe inputs continue to the scoring engine; urgent phrases branch immediately."
     },
     urgent: {
-      title: "healthtrack/templates/urgency.html — Emergency Override",
-      badge: "HTTP 200 · No Scoring",
-      desc: "Triggered by 'chest pain' or 'difficulty breathing'. Immediately suppresses model ranking and displays prominent emergency guidance."
+      title: "Urgent Help Notice",
+      badge: "Emergency Override",
+      desc: "Triggered by phrases like 'chest pain' or 'difficulty breathing'. Immediately disables condition ranking and directs the user to call local emergency services."
     },
     model: {
-      title: "healthtrack/model.py + ranking.py — Softmax & Top-3",
-      badge: "predict_top3()",
-      desc: "Vectorizes canonical IDs, runs numerically stable softmax, validates distribution sum within 1e-8, and ranks top 3 via deterministic rank_scores()."
+      title: "Probability Scoring & Top-3 Ranker",
+      badge: "Step 3 · Inference",
+      desc: "Converts recognized symptoms into a binary vector, computes stable softmax probabilities across all 6 conditions, and returns the top 3 in deterministic order."
     },
     report: {
-      title: "healthtrack/report.py + save.js — Results & Local Save",
-      badge: "Stateless JSON",
-      desc: "Builds one canonical report object rendered in results.html and downloaded client-side as healthtrack-results.json with Cache-Control: no-store."
+      title: "Results Display & Stateless Local Save",
+      badge: "Step 4 · Zero Storage",
+      desc: "Renders the three ranked conditions alongside plain-language score explanations and lets the user download a local JSON report without storing anything on the server."
     }
   };
 
@@ -149,7 +154,7 @@
       var simTimer = null;
       simBtn.addEventListener("click", function () {
         if (simTimer) clearInterval(simTimer);
-        var sequence = ["profiles", "generate", "train", "artifact", "input", "model", "report"];
+        var sequence = ["profiles", "generate", "train", "artifact", "input", "safety", "model", "report"];
         var idx = 0;
         simBtn.textContent = "Simulating...";
         selectNode(sequence[0]);
