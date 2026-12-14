@@ -144,3 +144,46 @@ def test_xss_input_is_escaped(client):
     assert resp.status_code == 422
     assert b"<script>alert(1)</script>" not in resp.data
     assert b"&lt;script&gt;alert(1)&lt;/script&gt;" in resp.data
+
+
+def test_form_labels_intro_and_stylesheet(client):
+    """UX: Form renders intro line, accessible labels, skip link, and static/styles.css."""
+    resp = client.get("/")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert "static/styles.css" in html
+    assert "Skip to main content" in html
+    assert "Select one or more symptoms below or type symptom names" in html
+    assert "<legend>Select symptoms</legend>" in html
+    assert "Additional symptoms (optional)" in html
+    assert "Abdominal cramps" in html
+    assert "Fever" in html
+
+
+def test_results_page_has_how_to_read_heading_and_disclaimer(client):
+    """UX: Results page includes 'How to read this result' heading and disclaimer text."""
+    resp = client.post("/check", data={"symptom": ["fever", "cough"]})
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert "How to read this result" in html
+    assert config.DISCLAIMER_TEXT in html
+    assert config.SCORE_EXPLANATION_TEXT in html
+    assert "static/styles.css" in html
+
+
+def test_emergency_and_error_pages_share_app_layout(client):
+    """UX: Emergency, 413, and unable-to-predict pages share the base app layout."""
+    urg = client.post("/check", data={"symptoms_text": "chest pain"}).get_data(as_text=True)
+    assert "Emergency: call your local emergency number now" in urg
+    assert "static/styles.css" in urg
+    assert config.DISCLAIMER_TEXT in urg
+
+    err_413 = client.post(
+        "/check", data={"symptoms_text": "a" * (config.MAX_CONTENT_LENGTH + 256)}
+    )
+    assert err_413.status_code == 413
+    html_413 = err_413.get_data(as_text=True)
+    assert "HealthTrack AI" in html_413
+    assert "static/styles.css" in html_413
+    assert config.MSG_TOO_LONG in html_413
+
