@@ -1,0 +1,6 @@
+# Enforce LF line endings so data/cases.csv SHA-256 and determinism tests match across OSes
+* text=auto eol=lf
+data/cases.csv text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
