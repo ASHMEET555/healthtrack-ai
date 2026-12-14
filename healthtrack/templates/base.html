@@ -4,18 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}HealthTrack AI{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-  <header>
-    <h1>HealthTrack AI</h1>
-    <p class="notice-urgency" role="note"><strong>Emergency notice:</strong> {{ urgency_text }}</p>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title">HealthTrack AI</h1>
+      {% block header_notice %}
+      <p class="notice-urgency" role="note"><strong>Emergency notice:</strong> {{ urgency_text }}</p>
+      {% endblock %}
+    </div>
   </header>
-  <main>
+  <main id="main-content" class="site-main" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
-  <footer>
-    <p>{{ disclaimer }}</p>
+  <footer class="site-footer">
+    <div class="disclaimer-box">
+      <p><strong>Disclaimer:</strong> {{ disclaimer }}</p>
+    </div>
   </footer>
   {% block scripts %}{% endblock %}
 </body>
