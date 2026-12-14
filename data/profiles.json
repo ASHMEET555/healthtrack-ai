@@ -1,0 +1,59 @@
+{
+  "seed": 42,
+  "cases_per_condition": 120,
+  "noise_prob": 0.15,
+  "features": [
+    "abdominal_cramps",
+    "body_aches",
+    "congestion",
+    "cough",
+    "diarrhea",
+    "dizziness",
+    "fatigue",
+    "fever",
+    "head_pressure",
+    "headache",
+    "itchy_eyes",
+    "light_sensitivity",
+    "nausea",
+    "neck_tension",
+    "runny_nose",
+    "sneezing",
+    "sore_throat",
+    "sound_sensitivity",
+    "vomiting"
+  ],
+  "aliases": {
+    "stuffy nose": "congestion",
+    "tiredness": "fatigue",
+    "throwing up": "vomiting",
+    "head ache": "headache",
+    "headach": "headache"
+  },
+  "conditions": {
+    "Common cold": {
+      "core": ["runny_nose", "sore_throat", "cough", "sneezing"],
+      "secondary": ["fatigue", "congestion", "headache"]
+    },
+    "Influenza-like illness": {
+      "core": ["fever", "body_aches", "fatigue", "cough"],
+      "secondary": ["headache", "sore_throat", "congestion"]
+    },
+    "Seasonal allergies": {
+      "core": ["sneezing", "itchy_eyes", "runny_nose", "congestion"],
+      "secondary": ["cough", "fatigue", "headache"]
+    },
+    "Migraine": {
+      "core": ["headache", "light_sensitivity", "nausea", "sound_sensitivity"],
+      "secondary": ["fatigue", "vomiting", "dizziness"]
+    },
+    "Gastroenteritis": {
+      "core": ["diarrhea", "nausea", "vomiting", "abdominal_cramps"],
+      "secondary": ["fever", "fatigue", "headache"]
+    },
+    "Tension-type headache": {
+      "core": ["headache", "head_pressure", "neck_tension", "fatigue"],
+      "secondary": ["dizziness", "sound_sensitivity", "nausea"]
+    }
+  }
+}

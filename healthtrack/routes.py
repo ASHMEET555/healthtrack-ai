@@ -5,31 +5,9 @@ import re
 from flask import Blueprint, render_template, request
 
 from healthtrack import config
+from healthtrack.vocab import load_vocabulary
 
 bp = Blueprint("main", __name__)
-
-# Phase 1 minimal symptom list; replaced by vocab.py in Phase 4
-_PHASE1_SYMPTOMS = [
-    ("abdominal_cramps", "Abdominal cramps"),
-    ("body_aches", "Body aches"),
-    ("congestion", "Congestion"),
-    ("cough", "Cough"),
-    ("diarrhea", "Diarrhea"),
-    ("dizziness", "Dizziness"),
-    ("fatigue", "Fatigue"),
-    ("fever", "Fever"),
-    ("head_pressure", "Head pressure"),
-    ("headache", "Headache"),
-    ("itchy_eyes", "Itchy eyes"),
-    ("light_sensitivity", "Light sensitivity"),
-    ("nausea", "Nausea"),
-    ("neck_tension", "Neck tension"),
-    ("runny_nose", "Runny nose"),
-    ("sneezing", "Sneezing"),
-    ("sore_throat", "Sore throat"),
-    ("sound_sensitivity", "Sound sensitivity"),
-    ("vomiting", "Vomiting"),
-]
 
 _DELIMITER_RE = re.compile(r"[,;\s]+")
 
@@ -40,10 +18,11 @@ def _render_form(
     symptoms_text: str = "",
     status_code: int = 200,
 ):
+    vocab = load_vocabulary()
     return (
         render_template(
             "form.html",
-            symptoms=_PHASE1_SYMPTOMS,
+            symptoms=vocab.form_choices,
             selected_ids=set(selected_ids or []),
             symptoms_text=symptoms_text,
             error_message=error_message,
