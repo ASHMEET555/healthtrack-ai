@@ -3,8 +3,19 @@
 
 {% block content %}
 <section aria-labelledby="form-heading">
-  <h2 id="form-heading">Check your symptoms</h2>
+  <div class="checker-header">
+    <h2 id="form-heading">Check your symptoms</h2>
+    <span id="selected-count" class="count-badge" aria-live="polite">0 selected</span>
+  </div>
   <p class="intro-text">Select one or more symptoms below or type symptom names to view three ranked educational condition suggestions based on fictional data.</p>
+
+  <div class="quick-presets" role="group" aria-label="Quick example presets">
+    <span>Quick fill:</span>
+    <button type="button" class="preset-btn" data-checker-preset="allergy">Allergy profile</button>
+    <button type="button" class="preset-btn" data-checker-preset="flu">Flu-like profile</button>
+    <button type="button" class="preset-btn" data-checker-preset="migraine">Migraine profile</button>
+    <button type="button" class="preset-btn" data-checker-preset="clear">Clear</button>
+  </div>
 
   {% if error_message %}
   <div id="form-error" class="alert-error" role="alert" aria-live="assertive" tabindex="-1">
@@ -13,7 +24,7 @@
   </div>
   {% endif %}
 
-  <form method="post" action="{{ url_for('main.check') }}" novalidate {% if error_message %}aria-describedby="form-error"{% endif %}>
+  <form id="symptom-form" method="post" action="{{ url_for('main.check') }}" novalidate {% if error_message %}aria-describedby="form-error"{% endif %}>
     <fieldset>
       <legend>Select symptoms</legend>
       <div class="symptom-grid">
@@ -36,4 +47,8 @@
     <button type="submit">Check symptoms</button>
   </form>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
 {% endblock %}

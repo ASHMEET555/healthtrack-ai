@@ -3,251 +3,259 @@
 
 {% block page_body %}
 <main id="main-content" class="landing-main" tabindex="-1">
-  <!-- Hero -->
+  <!-- Compact Hero (no AI-slop pill) -->
   <section class="hero reveal is-visible" aria-labelledby="hero-heading">
     <div>
-      <span class="hero-pill">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        Educational ML Demo · Scikit-Learn 1.10 + Flask 3.1
-      </span>
-      <h1 id="hero-heading">Transparent symptom ranking, built to be audited end-to-end.</h1>
+      <h1 id="hero-heading">Transparent symptom ranking, engineered to be audited.</h1>
       <p class="hero-lead">
-        HealthTrack AI is an open, local-first educational symptom checker. Select or type symptoms, inspect three ranked mock condition suggestions from a verified logistic regression model, and download your report locally with zero server storage.
+        Select or type symptoms to inspect three ranked fictional condition suggestions from a verified logistic regression model, with emergency overrides and stateless local JSON export.
       </p>
       <div class="hero-actions">
         <a class="btn-link" href="{{ url_for('main.checker') }}">Launch Symptom Checker &rarr;</a>
         <a class="btn-link btn-secondary" href="#how-it-works">Explore Architecture</a>
       </div>
-      <div class="hero-meta">
+      <div class="hero-stats">
         <span><strong>6</strong> mock conditions</span>
-        <span><strong>19</strong> canonical symptoms</span>
-        <span><strong>0.00</strong> sklearn export drift</span>
-        <span><strong>43</strong> automated tests</span>
+        <span><strong>19</strong> symptoms</span>
+        <span><strong>0.00</strong> sklearn drift</span>
+        <span><strong>44</strong> passing tests</span>
       </div>
     </div>
 
-    <aside class="preview-card" aria-label="Sample prediction preview">
-      <div class="preview-header">
-        <span>Sample Live Output</span>
-        <span>Logistic Regression</span>
+    <!-- Interactive Live Preview Card -->
+    <aside class="preview-card" aria-label="Interactive sample prediction preview">
+      <div class="preview-top">
+        <span class="preview-title">Interactive Model Preview</span>
+        <div class="preset-switch" role="group" aria-label="Sample symptom profiles">
+          <button type="button" class="preset-btn is-active" data-hero-preset="allergies">Allergies</button>
+          <button type="button" class="preset-btn" data-hero-preset="migraine">Migraine</button>
+          <button type="button" class="preset-btn" data-hero-preset="flu">Flu-like</button>
+        </div>
       </div>
-      <div class="preview-chips">
+      <div id="hero-chips" class="preview-chips">
         <span class="chip">Congestion</span>
         <span class="chip">Itchy eyes</span>
         <span class="chip">Sneezing</span>
       </div>
-      <div class="preview-bar-row">
-        <div class="preview-bar-label">
-          <span>1. Seasonal allergies</span>
-          <span>99.4%</span>
+      <div id="hero-bars">
+        <div class="preview-bar-row">
+          <div class="preview-bar-label"><span>1. Seasonal allergies</span><span>99.4%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 99.4%;"></div></div>
         </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 99.4%;"></div></div>
-      </div>
-      <div class="preview-bar-row">
-        <div class="preview-bar-label">
-          <span>2. Common cold</span>
-          <span>0.3%</span>
+        <div class="preview-bar-row">
+          <div class="preview-bar-label"><span>2. Common cold</span><span>0.3%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 3%;"></div></div>
         </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 6%;"></div></div>
-      </div>
-      <div class="preview-bar-row">
-        <div class="preview-bar-label">
-          <span>3. Influenza-like illness</span>
-          <span>0.1%</span>
+        <div class="preview-bar-row">
+          <div class="preview-bar-label"><span>3. Influenza-like illness</span><span>0.1%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 3%;"></div></div>
         </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 3%;"></div></div>
       </div>
-      <p class="field-hint" style="margin-top: 0.75rem;">
-        Verified output from <code>model.json</code> on fictional training data.
-      </p>
     </aside>
   </section>
 
-  <!-- Problem & Solution -->
+  <!-- Interactive Animated SVG Architecture Diagram -->
+  <section id="how-it-works" class="section reveal" aria-labelledby="arch-heading">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Interactive Architecture</span>
+        <h2 id="arch-heading">Interactive 4-stage architecture</h2>
+        <p>Click any node to inspect its exact module and contract, or simulate a live request flow.</p>
+      </div>
+      <button type="button" id="arch-sim-btn" class="btn-sm">Simulate Flow &#9654;</button>
+    </div>
+
+    <div class="arch-shell">
+      <div class="arch-toolbar">
+        <div class="arch-legend">
+          <span><span class="legend-dot" style="background:#94a3b8;"></span>Offline Training Pipeline</span>
+          <span><span class="legend-dot" style="background:#0d9488;"></span>Live Flask Request</span>
+          <span><span class="legend-dot" style="background:#991b1b;"></span>Emergency Override</span>
+        </div>
+      </div>
+
+      <div class="arch-svg-wrap">
+        <svg class="arch-svg" viewBox="0 0 920 280" role="img" aria-label="Interactive HealthTrack AI architecture diagram">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+            </marker>
+            <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#991b1b"/>
+            </marker>
+          </defs>
+
+          <!-- Lane Labels -->
+          <text x="18" y="24" font-size="11" font-weight="700" fill="#64748b">OFFLINE PIPELINE (RUN ONCE)</text>
+          <text x="18" y="148" font-size="11" font-weight="700" fill="#0d9488">LIVE FLASK RUNTIME (POST /check)</text>
+
+          <!-- Offline Edges -->
+          <path class="arch-edge" d="M 190 66 L 245 66" marker-end="url(#arrow)"/>
+          <path class="arch-edge" d="M 415 66 L 470 66" marker-end="url(#arrow)"/>
+          <path class="arch-edge" d="M 640 66 L 695 66" marker-end="url(#arrow)"/>
+          <!-- Model Artifact Feed to Runtime -->
+          <path class="arch-edge" d="M 780 98 L 780 124 L 555 124 L 555 162" marker-end="url(#arrow)"/>
+
+          <!-- Runtime Edges -->
+          <path class="arch-edge runtime" d="M 220 194 L 275 194" marker-end="url(#arrow-teal)"/>
+          <path class="arch-edge alert" d="M 360 226 L 360 248 L 275 248" marker-end="url(#arrow-red)"/>
+          <path class="arch-edge runtime" d="M 445 194 L 470 194" marker-end="url(#arrow-teal)"/>
+          <path class="arch-edge runtime" d="M 640 194 L 695 194" marker-end="url(#arrow-teal)"/>
+
+          <!-- Offline Nodes -->
+          <g class="arch-node is-active" data-node="profiles" tabindex="0" role="button" aria-label="Inspect profiles.json">
+            <rect x="20" y="36" width="170" height="60"/>
+            <text x="34" y="60" font-size="13" font-weight="700">profiles.json</text>
+            <text x="34" y="79" font-size="11" fill="#475569">6 classes · 19 symptoms</text>
+          </g>
+
+          <g class="arch-node" data-node="generate" tabindex="0" role="button" aria-label="Inspect generate.py">
+            <rect x="245" y="36" width="170" height="60"/>
+            <text x="259" y="60" font-size="13" font-weight="700">generate.py</text>
+            <text x="259" y="79" font-size="11" fill="#475569">720 cases · grouped split</text>
+          </g>
+
+          <g class="arch-node" data-node="train" tabindex="0" role="button" aria-label="Inspect train.py">
+            <rect x="470" y="36" width="170" height="60"/>
+            <text x="484" y="60" font-size="13" font-weight="700">train.py</text>
+            <text x="484" y="79" font-size="11" fill="#475569">LogReg alpha=1.0 · ECE</text>
+          </g>
+
+          <g class="arch-node" data-node="artifact" tabindex="0" role="button" aria-label="Inspect artifact.py">
+            <rect x="695" y="36" width="190" height="60"/>
+            <text x="709" y="60" font-size="13" font-weight="700">model.json</text>
+            <text x="709" y="79" font-size="11" fill="#475569">UTF-8 weights · 0.00 drift</text>
+          </g>
+
+          <!-- Runtime Nodes -->
+          <g class="arch-node" data-node="input" tabindex="0" role="button" aria-label="Inspect input.py">
+            <rect x="20" y="164" width="200" height="60"/>
+            <text x="34" y="188" font-size="13" font-weight="700">POST /check &rarr; input.py</text>
+            <text x="34" y="207" font-size="11" fill="#475569">8 KiB · NFKC · aliases</text>
+          </g>
+
+          <g class="arch-node is-urgent" data-node="urgent" tabindex="0" role="button" aria-label="Inspect urgency override">
+            <rect x="275" y="164" width="170" height="60"/>
+            <text x="289" y="188" font-size="13" font-weight="700">safety.py Guard</text>
+            <text x="289" y="207" font-size="11" fill="#991b1b">Urgent &rarr; 200 (no score)</text>
+          </g>
+
+          <g class="arch-node" data-node="model" tabindex="0" role="button" aria-label="Inspect model.py">
+            <rect x="470" y="164" width="170" height="60"/>
+            <text x="484" y="188" font-size="13" font-weight="700">model.py + rank</text>
+            <text x="484" y="207" font-size="11" fill="#475569">Softmax &rarr; top-3 ties</text>
+          </g>
+
+          <g class="arch-node" data-node="report" tabindex="0" role="button" aria-label="Inspect report.py">
+            <rect x="695" y="164" width="190" height="60"/>
+            <text x="709" y="188" font-size="13" font-weight="700">results.html + JSON</text>
+            <text x="709" y="207" font-size="11" fill="#475569">no-store · client download</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="arch-inspector" aria-live="polite">
+        <div>
+          <h3 id="arch-insp-title">data/profiles.json — Single Source of Truth</h3>
+          <p id="arch-insp-desc">Defines 6 fictional conditions, 19 sorted canonical symptom IDs, 5 explicit aliases, seed=42, and noise_prob=0.15.</p>
+        </div>
+        <span id="arch-insp-badge" class="arch-meta-badge">Offline Config</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem & Solution (Compact) -->
   <section id="problem-solution" class="section reveal" aria-labelledby="ps-heading">
-    <div class="section-header">
-      <span class="section-eyebrow">Why It Was Built</span>
-      <h2 id="ps-heading">The problem we solved</h2>
-      <p>Most symptom-checker demos hide opaque black-box scores behind unsafe UX and unverified synthetic data.</p>
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Why It Was Built</span>
+        <h2 id="ps-heading">The problem we solved</h2>
+      </div>
     </div>
     <div class="two-col">
       <article class="card card-problem">
         <h3>The Problem</h3>
         <ul>
-          <li><strong>Overlapping symptoms:</strong> Common conditions share symptoms like fatigue, cough, and headache, making single-label guesses misleading.</li>
-          <li><strong>Opaque black-box models:</strong> Binary pickle files carry security risks and hide how inputs map to scores.</li>
-          <li><strong>Missing safety guardrails:</strong> Unchecked forms fail silently on empty input, unknown terms, or emergency phrases.</li>
-          <li><strong>Privacy leaks:</strong> Storing user symptom submissions on a server creates unnecessary health-data risk.</li>
+          <li>Overlapping symptoms make single-label guesses misleading.</li>
+          <li>Binary pickle models hide weights and carry code-execution risk.</li>
+          <li>Unchecked forms fail silently on empty, unknown, or urgent input.</li>
         </ul>
       </article>
       <article class="card card-solution">
-        <h3>The HealthTrack AI Solution</h3>
+        <h3>The Solution</h3>
         <ul>
-          <li><strong>Ranked Top-3 Distribution:</strong> Displays the top three conditions with full-distribution probabilities and plain-language score guidance.</li>
-          <li><strong>Auditable JSON Weights:</strong> Exports linear weights to UTF-8 <code>model.json</code> with exact <code>0.00e+00</code> parity against scikit-learn.</li>
-          <li><strong>Safety-First Pipeline:</strong> Emergency tokens override scoring immediately; strict bounds and exact error states protect every route.</li>
-          <li><strong>Stateless Local Save:</strong> Results download directly in the browser as <code>healthtrack-results.json</code> with zero server storage.</li>
+          <li>Displays top-3 full-distribution scores with plain-language context.</li>
+          <li>Exports validated UTF-8 <code>model.json</code> with <code>0.00e+00</code> sklearn parity.</li>
+          <li>Emergency tokens override scoring; results save locally with zero storage.</li>
         </ul>
       </article>
-    </div>
-  </section>
-
-  <!-- Core Features -->
-  <section id="features" class="section reveal" aria-labelledby="features-heading">
-    <div class="section-header">
-      <span class="section-eyebrow">Capabilities</span>
-      <h2 id="features-heading">Built for clarity, safety, and auditability</h2>
-      <p>Every feature is backed by deterministic code and automated pytest checks.</p>
-    </div>
-    <div class="grid-3">
-      <article class="card">
-        <div class="feature-icon" aria-hidden="true">01</div>
-        <h3>Dual Symptom Input</h3>
-        <p class="field-hint">Select from 19 alphabetized checkboxes or type comma/semicolon/newline-separated terms with Unicode NFKC normalization and alias support.</p>
-      </article>
-      <article class="card">
-        <div class="feature-icon" aria-hidden="true">02</div>
-        <h3>Deterministic Top-3 Ranking</h3>
-        <p class="field-hint">Shared <code>rank_scores()</code> sorts descending by probability and breaks ties alphabetically across both evaluation and live UI.</p>
-      </article>
-      <article class="card">
-        <div class="feature-icon" aria-hidden="true">03</div>
-        <h3>Emergency Override</h3>
-        <p class="field-hint">Whole-token checks for urgent phrases like <em>chest pain</em> or <em>difficulty breathing</em> suppress scoring and surface emergency guidance.</p>
-      </article>
-      <article class="card">
-        <div class="feature-icon" aria-hidden="true">04</div>
-        <h3>Zero-Pickle Security</h3>
-        <p class="field-hint">Validates schema version, feature order, matrix shape, and finiteness on <code>model.json</code> at startup — no <code>pickle</code> or <code>eval</code>.</p>
-      </article>
-      <article class="card">
-        <div class="feature-icon" aria-hidden="true">05</div>
-        <h3>Stateless JSON Export</h3>
-        <p class="field-hint">One click downloads the exact on-screen predictions, timestamps, and disclaimers as a local JSON file.</p>
-      </article>
-      <article class="card">
-        <div class="feature-icon" aria-hidden="true">06</div>
-        <h3>Graceful Failure States</h3>
-        <p class="field-hint">Centralized error handlers cover empty forms (<code>422</code>), unmapped input (<code>422</code>), oversized payloads (<code>413</code>), and model failures (<code>503</code>).</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- Interactive Architecture Pipeline -->
-  <section id="how-it-works" class="section reveal" aria-labelledby="arch-heading">
-    <div class="section-header">
-      <span class="section-eyebrow">How It Is Built</span>
-      <h2 id="arch-heading">Interactive 4-stage architecture</h2>
-      <p>Click each stage to inspect how fictional data becomes a verified live prediction.</p>
-    </div>
-
-    <div class="pipeline-tabs" role="tablist" aria-label="Architecture stages">
-      <button type="button" class="pipeline-tab is-active" role="tab" aria-selected="true" data-step="step-1">
-        <span class="pipeline-step-num">Stage 01</span>
-        <strong>Synthetic Data</strong>
-      </button>
-      <button type="button" class="pipeline-tab" role="tab" aria-selected="false" data-step="step-2">
-        <span class="pipeline-step-num">Stage 02</span>
-        <strong>Model Training</strong>
-      </button>
-      <button type="button" class="pipeline-tab" role="tab" aria-selected="false" data-step="step-3">
-        <span class="pipeline-step-num">Stage 03</span>
-        <strong>JSON Verification</strong>
-      </button>
-      <button type="button" class="pipeline-tab" role="tab" aria-selected="false" data-step="step-4">
-        <span class="pipeline-step-num">Stage 04</span>
-        <strong>Live Flask UI</strong>
-      </button>
-    </div>
-
-    <div class="pipeline-panel">
-      <div id="step-1" class="pipeline-panel-item">
-        <h3>Stage 01 — Deterministic Mock Dataset (<code>scripts/generate.py</code>)</h3>
-        <p>Reads <code>data/profiles.json</code> (<code>seed=42</code>, 6 conditions, 19 canonical symptoms, <code>noise_prob=0.15</code>) to generate <strong>720 fictional cases</strong> (426 unique symptom sets). Assigns <code>train</code> (432), <code>validation</code> (144), and <code>test</code> (144) via 5-fold <code>StratifiedGroupKFold</code> so zero symptom sets leak across splits.</p>
-      </div>
-      <div id="step-2" class="pipeline-panel-item" hidden>
-        <h3>Stage 02 — Regularized Logistic Regression (<code>scripts/train.py</code>)</h3>
-        <p>Fits <code>LogisticRegression(alpha=1.0, solver="lbfgs", max_iter=1000)</code> on the <code>train</code> split only, elevating convergence and deprecation warnings to errors. Evaluates validation and test splits against a train-frequency baseline and the analytical Bayes ceiling from <code>true_posterior()</code>.</p>
-      </div>
-      <div id="step-3" class="pipeline-panel-item" hidden>
-        <h3>Stage 03 — Safe Numeric JSON Export (<code>healthtrack/artifact.py</code>)</h3>
-        <p>Exports coefficients and intercepts to UTF-8 <code>artifacts/model.json</code> and verifies <strong>0.00e+00 max absolute probability difference</strong> against scikit-learn on all held-out rows. Startup validation rejects missing files, wrong schema versions, reordered features, or non-finite weights.</p>
-      </div>
-      <div id="step-4" class="pipeline-panel-item" hidden>
-        <h3>Stage 04 — Bounded Request &amp; Safety Layer (<code>routes.py</code> &rarr; <code>input.py</code> &rarr; <code>model.py</code>)</h3>
-        <p>Enforces 8 KiB body limits, normalizes Unicode text, checks emergency tokens before scoring, computes stable softmax probabilities via <code>predict_top3()</code>, renders <code>results.html</code> with <code>Cache-Control: no-store</code>, and enables client-side JSON download via <code>save.js</code>.</p>
-      </div>
     </div>
   </section>
 
   <!-- Model & Measured Metrics -->
   <section id="model-metrics" class="section reveal" aria-labelledby="metrics-heading">
-    <div class="section-header">
-      <span class="section-eyebrow">Verified Performance</span>
-      <h2 id="metrics-heading">Model &amp; measured metrics (fictional dataset)</h2>
-      <p>Measured on the held-out 144-row test split using <code>LogisticRegression(alpha=1.0, solver="lbfgs")</code>. Synthetic evaluation verifies model fit, not clinical accuracy.</p>
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Verified Metrics (Fictional Dataset)</span>
+        <h2 id="metrics-heading">LogisticRegression(alpha=1.0, solver="lbfgs")</h2>
+        <p>Held-out 144-row test split · Bayes ceiling: 74.3% · Train-frequency baseline: 16.7%.</p>
+      </div>
     </div>
 
     <div class="metrics-grid">
       <div class="metric-card">
-        <div class="metric-value" data-count-to="76.4" data-suffix="%" data-decimals="1">76.4%</div>
+        <div class="metric-value">76.4%</div>
         <div class="metric-label">Test Top-1 Accuracy</div>
-        <div class="metric-sub">Bayes ceiling: 74.3% · Baseline: 16.7%</div>
+        <div class="metric-sub">Bayes ceiling: 74.3%</div>
       </div>
       <div class="metric-card">
-        <div class="metric-value" data-count-to="100.0" data-suffix="%" data-decimals="1">100.0%</div>
+        <div class="metric-value">100.0%</div>
         <div class="metric-label">Test Top-3 Accuracy</div>
-        <div class="metric-sub">True label always in displayed top 3</div>
+        <div class="metric-sub">True label in top 3</div>
       </div>
       <div class="metric-card">
-        <div class="metric-value" data-count-to="0.767" data-suffix="" data-decimals="3">0.767</div>
+        <div class="metric-value">0.767</div>
         <div class="metric-label">Test Macro F1</div>
-        <div class="metric-sub">Equal weight across all 6 conditions</div>
+        <div class="metric-sub">6 balanced classes</div>
       </div>
       <div class="metric-card">
-        <div class="metric-value" data-count-to="0.061" data-suffix="" data-decimals="3">0.061</div>
-        <div class="metric-label">5-Bin Calibration (ECE)</div>
-        <div class="metric-sub">0.00e+00 sklearn export parity</div>
+        <div class="metric-value">0.061</div>
+        <div class="metric-label">5-Bin ECE</div>
+        <div class="metric-sub">0.00e+00 export parity</div>
       </div>
     </div>
-
-    <div class="card">
-      <h3>Why Top-1 is 76.4% while Top-3 is 100.0%</h3>
-      <p class="field-hint">
-        Using <code>scripts/generate.py::true_posterior</code>, the analytical Bayes-optimal top-1 ceiling on this overlapping synthetic dataset is <strong>74.3%</strong> on test (<strong>76.4%</strong> on validation). When only 1–2 shared symptoms are reported (such as <em>sneezing</em> or <em>headache</em>), multiple conditions remain plausible — which is why HealthTrack AI displays the top three ranked conditions rather than a single guess.
-      </p>
-    </div>
   </section>
 
-  <!-- How to Track & Use -->
+  <!-- How to Track & Bottom CTA -->
   <section id="how-to-use" class="section reveal" aria-labelledby="howto-heading">
-    <div class="section-header">
-      <span class="section-eyebrow">How to Track &amp; Use</span>
-      <h2 id="howto-heading">Test the live system in 4 steps</h2>
-      <p>Follow these steps inside the Symptom Checker to experience every verified flow.</p>
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">How to Track &amp; Test</span>
+        <h2 id="howto-heading">Verify every requirement in the live checker</h2>
+      </div>
     </div>
-    <div class="grid-3">
+    <div class="grid-3" style="margin-bottom: 1.25rem;">
       <article class="card">
-        <h3>1. Select or Type Symptoms</h3>
-        <p class="field-hint">Open the checker and pick checkboxes or type phrases like <code>stuffy nose, sneezing, itchy eyes</code>.</p>
+        <h3>1. Input &amp; Validation</h3>
+        <p>Submit empty for exact <code>422</code> validation, or pick/type symptoms with alias support.</p>
       </article>
       <article class="card">
-        <h3>2. Inspect Ranked Results</h3>
-        <p class="field-hint">Review the three ranked conditions, model confidence percentages, and the <em>How to read this result</em> explanation.</p>
+        <h3>2. Ranked Results &amp; Save</h3>
+        <p>Inspect 3 conditions with confidence % and download <code>healthtrack-results.json</code>.</p>
       </article>
       <article class="card">
-        <h3>3. Save or Test Edge Cases</h3>
-        <p class="field-hint">Click <strong>Save results</strong> for <code>healthtrack-results.json</code>, or test empty submit, <code>xyzzy</code>, and <code>chest pain</code>.</p>
+        <h3>3. Safety &amp; Error Guard</h3>
+        <p>Try <code>xyzzy</code> (<code>422</code> unable to predict) or <code>chest pain</code> (<code>200</code> urgency override).</p>
       </article>
     </div>
-  </section>
 
-  <!-- Bottom CTA Banner -->
-  <section class="section reveal" aria-label="Launch symptom checker">
     <div class="cta-banner">
       <div>
         <h2>Ready to test HealthTrack AI?</h2>
-        <p>Open the live symptom checker to run predictions, test safety overrides, and download a verified JSON report.</p>
+        <p>Open the interactive symptom checker to run live predictions and download your report.</p>
       </div>
       <a class="btn-link btn-white" href="{{ url_for('main.checker') }}">Launch Symptom Checker &rarr;</a>
     </div>
