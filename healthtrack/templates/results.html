@@ -11,28 +11,33 @@
   </p>
 
   {% if report.unrecognized_count > 0 %}
-  <p>Note: {{ report.unrecognized_count }} unrecognized term(s) were ignored.</p>
+  <p class="field-hint">Note: {{ report.unrecognized_count }} unrecognized term(s) were ignored.</p>
   {% endif %}
 
   <ol class="results-list">
     {% for item in report.predictions %}
     <li class="result-item">
-      <strong>{{ item.condition }}</strong> —
-      <span>Model confidence: {{ "%.1f"|format(item.confidence_percent) }}%</span>
+      <span><span class="result-rank">{{ loop.index }}.</span> <strong>{{ item.condition }}</strong></span>
+      <span class="result-score">Model confidence: {{ "%.1f"|format(item.confidence_percent) }}%</span>
     </li>
     {% endfor %}
   </ol>
 
-  <p>{{ score_explanation }}</p>
-  <p><small>Saving downloads a JSON file containing the symptoms you selected and these ranked results.</small></p>
+  <section class="read-result-box" aria-labelledby="read-result-heading">
+    <h3 id="read-result-heading">How to read this result</h3>
+    <p>{{ score_explanation }}</p>
+    <p>{{ disclaimer }}</p>
+  </section>
 
   <div class="actions">
     <button type="button" id="save-results-btn">Save results</button>
     <a class="btn-link btn-secondary" href="{{ url_for('main.index') }}">Start a new check</a>
+    <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
   </div>
+  <p class="save-note">Saving downloads a local JSON file (<code>healthtrack-results.json</code>) containing the symptoms you selected and these three ranked results. Nothing is stored on the server.</p>
 
   <noscript>
-    <p>JavaScript is disabled. Enable JavaScript to download the JSON results file.</p>
+    <p class="field-hint">JavaScript is disabled. Enable JavaScript to download the JSON results file.</p>
   </noscript>
 
   <script id="report-data" type="application/json">{{ report | tojson }}</script>

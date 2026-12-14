@@ -1,10 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Urgent help notice — HealthTrack AI{% endblock %}
+{% block title %}Emergency warning — HealthTrack AI{% endblock %}
+
+{% block header_notice %}{% endblock %}
 
 {% block content %}
 <section aria-labelledby="urgency-heading">
   <div class="alert-urgent" role="alert" aria-live="assertive">
-    <h2 id="urgency-heading">Urgent medical attention may be needed</h2>
+    <span class="badge-urgent">EMERGENCY</span>
+    <h2 id="urgency-heading">Emergency: call your local emergency number now</h2>
     <p><strong>{{ urgency_text }}</strong></p>
     <p>Condition ranking is disabled when emergency symptoms are entered. This educational demo cannot assess medical urgency.</p>
   </div>

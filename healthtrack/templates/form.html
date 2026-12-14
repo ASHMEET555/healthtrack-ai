@@ -4,15 +4,16 @@
 {% block content %}
 <section aria-labelledby="form-heading">
   <h2 id="form-heading">Check your symptoms</h2>
+  <p class="intro-text">Select one or more symptoms below or type symptom names to view three ranked educational condition suggestions based on fictional data.</p>
 
   {% if error_message %}
-  <div class="alert-error" role="alert" aria-live="assertive" tabindex="-1">
+  <div id="form-error" class="alert-error" role="alert" aria-live="assertive" tabindex="-1">
     <p><strong>{{ error_message }}</strong></p>
-    <p>Select one or more listed symptoms, or enter supported symptom names separated by commas, semicolons, or new lines.</p>
+    <p>{{ error_hint or "Select one or more listed symptoms, or enter supported symptom names separated by commas, semicolons, or new lines." }}</p>
   </div>
   {% endif %}
 
-  <form method="post" action="{{ url_for('main.check') }}" novalidate>
+  <form method="post" action="{{ url_for('main.check') }}" novalidate {% if error_message %}aria-describedby="form-error"{% endif %}>
     <fieldset>
       <legend>Select symptoms</legend>
       <div class="symptom-grid">
@@ -26,9 +27,10 @@
       </div>
     </fieldset>
 
-    <div>
-      <label for="symptoms_text">Or type symptom names (example: stuffy nose, sneezing, itchy eyes):</label>
-      <textarea id="symptoms_text" name="symptoms_text" rows="3" maxlength="500">{{ symptoms_text }}</textarea>
+    <div class="field-group">
+      <label class="field-label" for="symptoms_text">Additional symptoms (optional)</label>
+      <p id="symptoms-hint" class="field-hint">Type symptom names separated by commas, semicolons, or new lines (for example: stuffy nose, sneezing, itchy eyes). Maximum 500 characters and 32 items.</p>
+      <textarea id="symptoms_text" name="symptoms_text" rows="3" maxlength="500" aria-describedby="symptoms-hint">{{ symptoms_text }}</textarea>
     </div>
 
     <button type="submit">Check symptoms</button>
