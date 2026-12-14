@@ -21,6 +21,17 @@ MSG_UNABLE_TO_PREDICT = "Unable to predict conditions at this time"
 MSG_TOO_LONG = "Please shorten your symptom list"
 MSG_UNSUPPORTED_MEDIA = "Submit symptoms using the form"
 
+# Centralized error table: code -> (http_status, exact_message)
+ERROR_TABLE: dict[str, tuple[int, str]] = {
+    "EMPTY_INPUT": (422, MSG_EMPTY_SYMPTOMS),
+    "UNMAPPED": (422, MSG_UNABLE_TO_PREDICT),
+    "TOO_LONG": (422, MSG_TOO_LONG),
+    "PAYLOAD_TOO_LARGE": (413, MSG_TOO_LONG),
+    "UNSUPPORTED_MEDIA": (415, MSG_UNSUPPORTED_MEDIA),
+    "PREDICTION_UNAVAILABLE": (503, MSG_UNABLE_TO_PREDICT),
+    "INTERNAL_ERROR": (500, MSG_UNABLE_TO_PREDICT),
+}
+
 # Medical disclaimer and safety copy
 DISCLAIMER_TEXT = (
     "This educational demo uses fictional training data. Results are "
