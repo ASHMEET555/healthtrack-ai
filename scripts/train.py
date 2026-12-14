@@ -34,7 +34,7 @@ from healthtrack.artifact import SUPPORTED_SCHEMA_VERSION
 from healthtrack.model import load_predictor
 from healthtrack.ranking import rank_scores
 from healthtrack.vocab import DEFAULT_PROFILES_PATH, Vocabulary, load_vocabulary
-from scripts.generate import CSV_FIELDS, DEFAULT_OUTPUT_PATH as DEFAULT_CASES_PATH
+from scripts.generate import CSV_FIELDS, DEFAULT_OUTPUT_PATH as DEFAULT_CASES_PATH, true_posterior
 
 DEFAULT_MODEL_PATH = config.DEFAULT_ARTIFACT_PATH
 DEFAULT_METRICS_PATH = config.ARTIFACTS_DIR / "metrics.json"
@@ -166,6 +166,20 @@ def compute_ece_5bin(
             )
 
     return round(ece, 6), bin_summaries
+
+
+def compute_bayes_ceiling(
+    rows: list[dict[str, str]],
+    profiles_path: Path | str = DEFAULT_PROFILES_PATH,
+) -> float:
+    """Compute Bayes-optimal top-1 accuracy on rows using true_posterior."""
+    hits = 0
+    for row in rows:
+        posterior = true_posterior(row["symptom_ids"].split("|"), profiles_path=profiles_path)
+        best_cond = max(posterior.items(), key=lambda item: (item[1], item[0]))[0]
+        if best_cond == row["condition"]:
+            hits += 1
+    return round(hits / len(rows), 6)
 
 
 def evaluate_predictions(
@@ -312,6 +326,10 @@ def train_and_export(
         },
         "validation": evaluate_predictions(splits["validation"], classes, exported_val_probs),
         "test": evaluate_predictions(splits["test"], classes, exported_test_probs),
+        "bayes_ceiling": {
+            "validation_top1": compute_bayes_ceiling(splits["validation"], profiles_path),
+            "test_top1": compute_bayes_ceiling(splits["test"], profiles_path),
+        },
         "baseline_validation": evaluate_predictions(splits["validation"], classes, baseline_val_matrix),
         "baseline_test": evaluate_predictions(splits["test"], classes, baseline_test_matrix),
     }

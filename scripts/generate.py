@@ -7,6 +7,7 @@ Usage:
 from __future__ import annotations
 
 import csv
+import math
 import random
 from collections import Counter
 from pathlib import Path
@@ -120,6 +121,55 @@ def _validate_splits(rows: list[dict[str, str]], expected_conditions: set[str]) 
                 raise RuntimeError(
                     f"Group leakage detected between {splits[i]} and {splits[j]}: {len(overlap)} groups"
                 )
+
+
+def true_posterior(
+    symptom_ids: list[str],
+    profiles_path: Path | str = DEFAULT_PROFILES_PATH,
+) -> dict[str, float]:
+    """Compute exact P(condition | symptoms) under the generative model (uniform prior).
+
+    Reads data/profiles.json as the single source of truth so no probability table
+    is duplicated in code.
+    """
+    vocab = load_vocabulary(profiles_path)
+    profiles = vocab.raw_profiles
+    noise_prob: float = float(profiles["noise_prob"])
+    all_features = set(vocab.features)
+    s_set = set(symptom_ids)
+
+    likelihoods: dict[str, float] = {}
+    for condition, pools in profiles["conditions"].items():
+        core = set(pools["core"])
+        secondary = set(pools["secondary"])
+        outside = all_features - (core | secondary)
+
+        max_core = min(3, len(core))
+        max_sec = min(2, len(secondary))
+
+        a = len(s_set & core)
+        b = len(s_set & secondary)
+        d = len(s_set & outside)
+
+        if not (1 <= a <= max_core and 0 <= b <= max_sec and d in (0, 1)):
+            likelihoods[condition] = 0.0
+            continue
+
+        p_core = 1.0 / (max_core * math.comb(len(core), a))
+        p_sec = 1.0 / ((max_sec + 1) * math.comb(len(secondary), b))
+        if d == 0:
+            p_noise = 1.0 - noise_prob
+        else:
+            p_noise = noise_prob / len(outside) if outside else 0.0
+
+        likelihoods[condition] = p_core * p_sec * p_noise
+
+    total = sum(likelihoods.values())
+    if total <= 0.0:
+        n_cond = len(profiles["conditions"])
+        return {cond: 1.0 / n_cond for cond in profiles["conditions"]}
+
+    return {cond: lik / total for cond, lik in likelihoods.items()}
 
 
 def main() -> None:
