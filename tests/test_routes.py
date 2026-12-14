@@ -19,9 +19,23 @@ def _extract_embedded_report(html: str) -> dict:
     return json.loads(match.group(1))
 
 
-def test_get_form_returns_200(client):
-    """GET / renders the symptom form with safety and disclaimer copy."""
+def test_get_landing_returns_200(client):
+    """GET / renders the landing page with problem, solution, metrics, and CTA to /checker."""
     resp = client.get("/")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert "HealthTrack AI" in html
+    assert "The problem we solved" in html
+    assert "Interactive 4-stage architecture" in html
+    assert "76.4%" in html
+    assert "/checker" in html
+    assert config.DISCLAIMER_TEXT in html
+    assert resp.headers.get("Cache-Control") == "no-store"
+
+
+def test_get_form_returns_200(client):
+    """GET /checker renders the symptom form with safety and disclaimer copy."""
+    resp = client.get("/checker")
     assert resp.status_code == 200
     assert b"Check your symptoms" in resp.data
     assert b"Check symptoms" in resp.data
@@ -148,7 +162,7 @@ def test_xss_input_is_escaped(client):
 
 def test_form_labels_intro_and_stylesheet(client):
     """UX: Form renders intro line, accessible labels, skip link, and static/styles.css."""
-    resp = client.get("/")
+    resp = client.get("/checker")
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
     assert "static/styles.css" in html
