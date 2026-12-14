@@ -19,7 +19,17 @@ bp = Blueprint("main", __name__)
 
 
 @bp.get("/")
-def index():
+def landing():
+    """Render the interactive HealthTrack AI landing page."""
+    return render_template(
+        "landing.html",
+        disclaimer=config.DISCLAIMER_TEXT,
+        urgency_text=config.URGENCY_TEXT,
+    )
+
+
+@bp.get("/checker")
+def checker():
     """Render the symptom input form."""
     vocab = load_vocabulary()
     return render_template(

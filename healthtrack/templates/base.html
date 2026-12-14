@@ -9,16 +9,34 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
-    <div class="container">
-      <h1 class="site-title">HealthTrack AI</h1>
-      {% block header_notice %}
-      <p class="notice-urgency" role="note"><strong>Emergency notice:</strong> {{ urgency_text }}</p>
-      {% endblock %}
+    <div class="nav-inner">
+      <a class="brand-link" href="{{ url_for('main.landing') }}">
+        <span class="brand-mark" aria-hidden="true">HT</span>
+        <span>HealthTrack AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="{{ url_for('main.landing') }}#problem-solution">Problem &amp; Solution</a>
+        <a href="{{ url_for('main.landing') }}#how-it-works">How It Works</a>
+        <a href="{{ url_for('main.landing') }}#model-metrics">Model &amp; Metrics</a>
+        <a href="{{ url_for('main.landing') }}#how-to-use">How to Track</a>
+        <a class="btn-nav" href="{{ url_for('main.checker') }}">Launch Checker</a>
+      </nav>
     </div>
+    {% block header_notice %}
+    <div class="emergency-strip" role="note">
+      <div class="emergency-strip-inner">
+        <strong>Emergency notice:</strong> {{ urgency_text }}
+      </div>
+    </div>
+    {% endblock %}
   </header>
+
+  {% block page_body %}
   <main id="main-content" class="site-main" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
+  {% endblock %}
+
   <footer class="site-footer">
     <div class="disclaimer-box">
       <p><strong>Disclaimer:</strong> {{ disclaimer }}</p>
