@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches & coverage
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local env & secrets
+.env
+.env.*
+
+# Generated ML artifacts
+artifacts/
+
+# Local downloads & demo recordings
+downloads/
+*.mp4
+*.mkv
+*.mov
+*.webm
+healthtrack-results*.json
